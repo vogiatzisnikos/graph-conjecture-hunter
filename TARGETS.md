@@ -1,341 +1,333 @@
-# TARGETS.md: Ergebnis von Phase 0 (Ziel-Auswahl)
+# TARGETS.md: Result of Phase 0 (target selection)
 
-Stand: **2026-12-19**, Phase 0 innerhalb der 2-h-Timebox. Freigabe durch den Owner erteilt am 2026-12-19.
-Nachtrag am selben Tag: Trevisan et al. 2011 und der Survey von Aouchiche & Hansen 2010 wurden im Volltext
-gelesen (vom Owner in `papers/` abgelegt).
+As of **2026-12-19**, Phase 0 within the 2-hour timebox. Approved by the owner on 2026-12-19.
+Addendum the same day: Trevisan et al. 2011 and the survey by Aouchiche & Hansen 2010 were read in full
+(placed in `papers/` by the owner).
 
-Konventionen: `margin(G) = RHS − LHS`, normiert so, dass **margin < 0 ⇔ Verletzung**. Die Zitate unten sind wörtlich
-aus dem jeweils angegebenen Volltext übernommen. Was nur aus Sekundärquellen oder Snippets stammt, ist ausdrücklich
-markiert.
+Conventions: `margin(G) = RHS − LHS`, normalised so that **margin < 0 ⇔ violation**. The quotations below are taken
+verbatim from the full text indicated in each case. Anything that comes only from secondary sources or search
+snippets is explicitly marked as such.
 
 ---
 
-## Überblick
+## Overview
 
-| Rolle | Vermutung | Klasse | Invarianten | Status |
+| Role | Conjecture | Class | Invariants | Status |
 |---|---|---|---|---|
-| **Hauptziel** | Radenković–Gutman: Unter allen Bäumen mit n Knoten hat der Pfad P_n die kleinste Laplace-Energie | Bäume | Laplace-Eigenwerte (Energie) | bis 2026-12-19 kein publizierter Gegenbeweis gefunden |
-| Ersatz | Graffiti 195: größter Adjazenz-Eigenwert ≤ max. Anzahl Knoten in gerader Distanz | zusammenhängend + ΣD ≤ ΣE | λ₁(A), Distanz-Paritäten | bis 2026-12-19 kein publizierter Gegenbeweis gefunden |
-| Benchmark | Graffiti 197: −λ_{n−1}(A) ≤ Spannweite der Eigenwerte der Gravity-Matrix | zusammenhängend + ΣD ≤ ΣE | Adjazenz- + Gravity-Spektrum | widerlegt (Roucairol & Cazenave 2024), Gegenbeispiele C₁₇, C₂₁ |
+| **Main target** | Radenković–Gutman: among all trees with n vertices, the path P_n has the smallest Laplacian energy | trees | Laplacian eigenvalues (energy) | no published refutation found as of 2026-12-19 |
+| Backup | Graffiti 195: largest adjacency eigenvalue ≤ max. number of vertices at even distance | connected + ΣD ≤ ΣE | λ₁(A), distance parities | no published refutation found as of 2026-12-19 |
+| Benchmark | Graffiti 197: −λ_{n−1}(A) ≤ range of the eigenvalues of the gravity matrix | connected + ΣD ≤ ΣE | adjacency + gravity spectrum | refuted (Roucairol & Cazenave 2024), counterexamples C₁₇, C₂₁ |
 
-**Begründung der Wahl des Hauptziels:**
-- Lässt sich in einem Satz erklären.
-- Die Originalquelle liegt im Volltext vor und ist eindeutig formuliert.
-- Die Definition ist unstrittig (anders als bei mehreren Graffiti-Vermutungen, siehe unten).
-- Der Suchraum Bäume ist mit `gentreeg` deutlich über den bekannten geprüften Bereich (gesichert n ≤ 18) hinaus vollständig
-  aufzählbar (n = 24 hat ca. 39 Mio. Bäume).
-- Die exakte Verifikation (ganzzahliges charakteristisches Polynom + Arb-Wurzelisolation) passt genau zur
-  geplanten Architektur.
-- Offen ist bisher nur die „Pfad“-Hälfte. Die „Stern“-Hälfte ist bewiesen. Die Partialresultate (Durchmesser ≤ 4,
-  wenige innere Knoten) sagen der Heuristik, *wo* ein Gegenbeispiel überhaupt noch liegen könnte.
+**Why this main target:**
+- It can be explained in one sentence.
+- The original source is available in full text and is stated unambiguously.
+- The definition is undisputed (unlike several Graffiti conjectures, see below).
+- The search space (trees) can be enumerated completely with `gentreeg` well beyond the known verified range (secured
+  n ≤ 18); n = 24 has about 39 million trees.
+- Exact verification (integer characteristic polynomial + Arb root isolation) fits the planned architecture exactly.
+- Only the "path" half is still open; the "star" half is proved. The partial results (diameter ≤ 4, few internal
+  vertices) tell the heuristic *where* a counterexample could still lie at all.
 
-**Ehrliche Einschätzung:** Die Vermutung ist seit 2007 bekannt und bis n = 18 vollständig geprüft (Trevisan et al. 2011, im Volltext bestätigt). Mehrere Arbeiten
-haben Teilklassen bewiesen. Ein Gegenbeispiel ist **unwahrscheinlich**. Realistisch erreichbar ist eine neue,
-ehrlich belegte Aussage „kein Gegenbeispiel unter allen Bäumen bis n = N“ mit N > 18, ergänzt durch protokollierte
-Heuristik-Läufe für größere n.
+**Honest assessment:** The conjecture has been known since 2007 and has been checked completely up to n = 18
+(Trevisan et al. 2011, confirmed in the full text). Several papers have proved subclasses. A counterexample is
+**unlikely**. What is realistically achievable is a new, honestly documented statement "no counterexample among all
+trees up to n = N" with N > 18, complemented by logged heuristic runs for larger n.
 
 ---
 
-## 1. Hauptziel: Radenković–Gutman, Pfad minimiert die Laplace-Energie unter Bäumen
+## 1. Main target: Radenković–Gutman, the path minimises the Laplacian energy among trees
 
-**In einem Satz:** Unter allen Bäumen mit gleich vielen Knoten hat der Pfad die kleinste Laplace-Energie, also die
-kleinste Gesamtabweichung der Laplace-Eigenwerte von ihrem Mittelwert.
+**In one sentence:** Among all trees with the same number of vertices, the path has the smallest Laplacian energy,
+i.e. the smallest total deviation of the Laplacian eigenvalues from their mean.
 
-### Wörtlicher Text der Quelle
+### Verbatim text of the source
 S. Radenković, I. Gutman, *Total π-electron energy and Laplacian energy: How far the analogy goes?*,
 J. Serb. Chem. Soc. **72** (12) (2007) 1343–1350, DOI [10.2298/JSC0712343R](https://doi.org/10.2298/JSC0712343R)
-(Volltext-PDF: <https://doiserbia.nb.rs/ft.aspx?id=0352-51390712343R>). Gelesen im Volltext, S. 1344 und S. 1347–1348.
+(full-text PDF: <https://doiserbia.nb.rs/ft.aspx?id=0352-51390712343R>). Read in full, p. 1344 and pp. 1347–1348.
 
-- Definition, Gl. (2), S. 1344: `LE = Σ_{i=1}^{n} | μ_i − 2m/n |`, „where µ1, µ2, …, µn are the Laplacian
-  eigenvalues, m is the number of edges and n the number of vertices“.
-- S. 1347: „It was found now (by means of a computer-aided systematic search of all trees with n up to 17) that a
-  relation opposite to (3) holds for the Laplacian energy, viz.: LE(Pn) > LE(Tn) > LE(Sn) (4)“
-- S. 1348: „**Rule 2.** Among the n-vertex trees, the path Pn has the smallest Laplacian energy. […] Rule 2 holds for
-  all n ≥ 4, and in a trivial manner also for n = 1,2,3.“
+- Definition, eq. (2), p. 1344: `LE = Σ_{i=1}^{n} | μ_i − 2m/n |`, "where µ1, µ2, …, µn are the Laplacian
+  eigenvalues, m is the number of edges and n the number of vertices".
+- p. 1347: "It was found now (by means of a computer-aided systematic search of all trees with n up to 17) that a
+  relation opposite to (3) holds for the Laplacian energy, viz.: LE(Pn) > LE(Tn) > LE(Sn) (4)"
+- p. 1348: "**Rule 2.** Among the n-vertex trees, the path Pn has the smallest Laplacian energy. […] Rule 2 holds for
+  all n ≥ 4, and in a trivial manner also for n = 1,2,3."
 
-> ⚠️ Gl. (4) ist in der Quelle mit „>“ gedruckt. Das widerspricht Rule 1 und Rule 2 im selben Text, die
-> maßgebliche Aussage ist **Rule 2**. In der Folgeliteratur heißt sie „Conjecture“. Ganie, Rather, Pirzada
-> (arXiv 2107.09162, Intro, Conjecture 1) formulieren sie wörtlich: „Let T be a tree on n vertices. Then
-> LE(P_n) ≤ LE(T) ≤ LE(S_n).“ Daraus ergibt sich unsere Form.
+> ⚠️ Eq. (4) is printed with ">" in the source. This contradicts Rule 1 and Rule 2 in the same text; the
+> authoritative statement is **Rule 2**. In the follow-up literature it is called a "Conjecture". Ganie, Rather,
+> Pirzada (arXiv 2107.09162, intro, Conjecture 1) state it verbatim: "Let T be a tree on n vertices. Then
+> LE(P_n) ≤ LE(T) ≤ LE(S_n)." Our form follows from this.
 
-### Normierte Form
-- Invarianten: `LE(T) = Σ_i |μ_i(L(T)) − d̄|` mit `d̄ = 2m/n = 2(n−1)/n` (für Bäume rational).
-- Ungleichung: `LE(P_n) ≤ LE(T)`
-- **margin(T) = LE(T) − LE(P_n)**, margin < 0 ⇔ Gegenbeispiel. Für T ≅ P_n ist margin = 0, das ist keine
-  Verletzung.
-- Voraussetzungen: T ist ein Baum (zusammenhängend, m = n − 1), n ≥ 4.
-- Sonderfall Gleichheit: Ein T ≇ P_n mit LE(T) = LE(P_n) wäre *kein* Gegenbeispiel zur ≤-Form, wohl aber zu
-  „P_n hat *die* kleinste“ im Sinne der Eindeutigkeit. Bei der Verifikation ergibt das `UNDECIDED`, danach folgt
-  ein exakter Gleichheitstest. Gesondert melden, nie als Gegenbeispiel werten.
-- Hinweis für den Verifier: μ_i = d̄ ist möglich (rationale Nullstelle des Polynoms). Das lässt sich exakt prüfen,
-  indem man d̄ ins charakteristische Polynom einsetzt (Fraction), damit |·| an dieser Stelle sauber 0 ist.
+### Normalised form
+- Invariants: `LE(T) = Σ_i |μ_i(L(T)) − d̄|` with `d̄ = 2m/n = 2(n−1)/n` (rational for trees).
+- Inequality: `LE(P_n) ≤ LE(T)`
+- **margin(T) = LE(T) − LE(P_n)**, margin < 0 ⇔ counterexample. For T ≅ P_n the margin is 0, which is not a
+  violation.
+- Preconditions: T is a tree (connected, m = n − 1), n ≥ 4.
+- Equality special case: a T ≇ P_n with LE(T) = LE(P_n) would *not* be a counterexample to the ≤ form, but it would
+  be one to "P_n has *the* smallest" in the sense of uniqueness. Verification yields `UNDECIDED` in that case,
+  followed by an exact equality test. Report separately, never count as a counterexample.
+- Note for the verifier: μ_i = d̄ is possible (rational root of the polynomial). This can be checked exactly by
+  substituting d̄ into the characteristic polynomial (Fraction), so that |·| is cleanly 0 at that point.
 
-### Bekannter Stand
-| Ergebnis | Quelle | Gelesen? |
+### Known state
+| Result | Source | Read? |
 |---|---|---|
-| Stern-Hälfte LE(T) ≤ LE(S_n) bewiesen | Fritscher, Hoppen, Rocha, Trevisan, LAA 435 (2011) 371–399; siehe auch arXiv 1205.6487 | 1205.6487 Intro gelesen („the star S_n is the n-vertex tree with maximum Laplacian energy“) |
-| Pfad-Hälfte offen, bewiesen für Durchmesser 3 (Thm. 4); alle Bäume mit < 19 Knoten rechnerisch geprüft | Trevisan, Carvalho, Del Vecchio, Vinagre, Appl. Math. Lett. 24 (2011) 918–923, doi:10.1016/j.aml.2010.12.050 | **Volltext gelesen** (`papers/AML3477.pdf`, 2026-12-19) |
-| Durchmesser 4 und 5 mit perfektem Matching | Chang, Deng, MATCH 68 (2012) 767–776 | nur zitiert |
-| **Durchmesser 4 vollständig**; hinreichend: Anzahl nicht-pendanter Knoten s ≤ 9n/25 − 2 | Ganie, Rather, Pirzada, arXiv 2107.09162 (DMAA 14 (2022) 2250009) | Intro und Abstract gelesen: „as a whole the left hand inequality of the Conjecture 1 is still open“ |
-| Teilklassen mit Durchmesser 5 | Maryam, Rahim, Hussain, EJGTA (ejgta.org/…/2155) | nur Snippet |
-| 2026: verwandte p-Energie-Resultate, ausdrücklich **keine** Lösung | Liu, Tang, arXiv 2606.30996 (v1, 30.06.2026) | Teile gelesen, Bemerkung 3.12 nur via Zusammenfassung |
+| Star half LE(T) ≤ LE(S_n) proved | Fritscher, Hoppen, Rocha, Trevisan, LAA 435 (2011) 371–399; see also arXiv 1205.6487 | 1205.6487 intro read ("the star S_n is the n-vertex tree with maximum Laplacian energy") |
+| Path half open, proved for diameter 3 (Thm. 4); all trees with < 19 vertices checked computationally | Trevisan, Carvalho, Del Vecchio, Vinagre, Appl. Math. Lett. 24 (2011) 918–923, doi:10.1016/j.aml.2010.12.050 | **full text read** (`papers/AML3477.pdf`, 2026-12-19) |
+| Diameter 4 and 5 with a perfect matching | Chang, Deng, MATCH 68 (2012) 767–776 | only cited |
+| **Diameter 4 completely**; sufficient: number of non-pendant vertices s ≤ 9n/25 − 2 | Ganie, Rather, Pirzada, arXiv 2107.09162 (DMAA 14 (2022) 2250009) | intro and abstract read: "as a whole the left hand inequality of the Conjecture 1 is still open" |
+| Subclasses with diameter 5 | Maryam, Rahim, Hussain, EJGTA (ejgta.org/…/2155) | snippet only |
+| 2026: related p-energy results, explicitly **no** solution | Liu, Tang, arXiv 2606.30996 (v1, 2026-06-30) | parts read, Remark 3.12 only via summary |
 
-**Bekannter vollständig geprüfter Bereich:**
-- **Gesichert: n ≤ 18** (Trevisan et al. 2011, Volltext gelesen am 2026-12-19). Belegt an zwei Stellen:
-  - Einleitung, S. 919: „Using the set of trees available in Brendan McKay's web page […], we computed the spectrum
+**Known completely verified range:**
+- **Secured: n ≤ 18** (Trevisan et al. 2011, full text read on 2026-12-19). Documented in two places:
+  - Introduction, p. 919: "Using the set of trees available in Brendan McKay's web page […], we computed the spectrum
     and the Laplacian spectrum of all trees with less than 19 vertices. […] it is possible to reproduce Radenković
     and Gutman's experiment and verify that for all the trees in the data base, the path has minimum Laplacian
-    energy and the star has maximum Laplacian energy.“
-  - Beweis von Thm. 4, S. 922: „Our experiments (and also those of Radenković and Gutman [4]) show that this result
-    is true for all values of n ≤ 18.“
-  - Vorbehalt: Die Prüfung war eine numerische Rechnung über eine Datenbank. Ob die Arithmetik exakt oder
-    zertifiziert war, steht nicht im Text.
-- Primärquelle: n ≤ 17 (Radenković & Gutman, S. 1347). Trevisan et al. schreiben dagegen, R&G hätten „all trees up to
-  14 vertices“ berechnet. Das entspricht Abb. 2 bei R&G (n = 2…14), während R&G für Relation (4) selbst n ≤ 17
-  angeben. Der Unterschied ist für uns unerheblich, weil 18 > 17.
-- Für die Pfad-Vermutung habe ich keine größere Schranke gefunden. Achtung: Die „n ≤ 20“ bei Jacobs, Oliveira,
-  Trevisan (arXiv 1609.04579) betrifft einen *anderen* Satz über Laplace-Eigenwerte von Bäumen und ist hier
-  **keine** Schranke.
+    energy and the star has maximum Laplacian energy."
+  - Proof of Thm. 4, p. 922: "Our experiments (and also those of Radenković and Gutman [4]) show that this result
+    is true for all values of n ≤ 18."
+  - Caveat: the check was a numerical computation over a database. Whether the arithmetic was exact or certified is
+    not stated in the text.
+- Primary source: n ≤ 17 (Radenković & Gutman, p. 1347). Trevisan et al., by contrast, write that R&G computed "all
+  trees up to 14 vertices". That matches Fig. 2 in R&G (n = 2…14), while R&G themselves state n ≤ 17 for relation (4).
+  The difference does not matter for us, because 18 > 17.
+- I found no larger bound for the path conjecture. Caution: the "n ≤ 20" in Jacobs, Oliveira, Trevisan
+  (arXiv 1609.04579) concerns a *different* theorem about Laplacian eigenvalues of trees and is **not** a bound here.
 
-### Ab welchem n suchen?
-- **Vollständig (gentreeg):** n = 4…18 nur als Regression bzw. Abgleich mit der Literatur. **Neu ist n = 19…24**
-  (Anzahl Bäume: 317 955 / 823 065 / 2 144 505 / 5 623 756 / 14 828 074 / 39 299 897), mit gebündeltem
-  `numpy.eigvalsh` in Minuten bis etwa 1 h. n = 25 (ca. 1,05·10⁸) und n = 26 (ca. 2,8·10⁸) sind optional über
-  Nacht möglich.
-- **Heuristik:** n = 25…200. Die Theorie schränkt den Bereich ein: Ein Gegenbeispiel hat **Durchmesser ≥ 5**
-  (Ganie et al.) und **s > 9n/25 − 2** nicht-pendante Knoten, ist also eher „pfadartig mit Verzweigungen“ als
-  sternartig. Startpunkte: P_n mit lokalen Umhängungen (Leaf-Moves, Subtree-Prune-and-Regraft). Alle Züge bleiben
-  in der Klasse der Bäume.
-- **Numerik:** Für großes n liegen LE(T) und LE(P_n) für die „Beinahe-Pfade“ dicht beieinander. Kandidaten mit
-  |margin| < ε gehen an den Arb-Verifier mit steigender Präzision.
+### From which n to search?
+- **Complete (gentreeg):** n = 4…18 only as regression / cross-check with the literature. **New is n = 19…24**
+  (number of trees: 317 955 / 823 065 / 2 144 505 / 5 623 756 / 14 828 074 / 39 299 897), with batched
+  `numpy.eigvalsh` in minutes up to about 1 h. n = 25 (about 1.05·10⁸) and n = 26 (about 2.8·10⁸) are optionally
+  possible overnight.
+- **Heuristic:** n = 25…200. Theory narrows the range: a counterexample has **diameter ≥ 5** (Ganie et al.) and
+  **s > 9n/25 − 2** non-pendant vertices, so it is "path-like with branches" rather than star-like. Starting points:
+  P_n with local re-attachments (leaf moves, subtree prune and regraft). All moves stay within the class of trees.
+- **Numerics:** for large n, LE(T) and LE(P_n) are close for the "near-paths". Candidates with |margin| < ε go to
+  the Arb verifier with increasing precision.
 
-### Ergebnis der vollständigen Suche (Phase 2, 2026-12-19)
+### Result of the complete search (Phase 2, 2026-12-19)
 
-**Kein Gegenbeispiel unter allen Bäumen mit n ≤ 25 Knoten**, für n ≥ 4. Das sind insgesamt 167 674 142 Bäume der
-Größen 19…25, dazu alle kleineren. Rohdaten: `results/radenkovic_gutman_complete.jsonl`, Tabelle:
-`results/radenkovic_gutman_complete.md`, Begründung der Rigorosität: `RIGOR.md`.
+**No counterexample among all trees with n ≤ 25 vertices**, for n ≥ 4. That is 167 674 142 trees of sizes 19…25 in
+total, plus all smaller ones. Raw data: `results/radenkovic_gutman_complete.jsonl`, table:
+`results/radenkovic_gutman_complete.md`, justification of rigour: `RIGOR.md`.
 
-- **Vollständigkeit:** `gentreeg` (nauty), die Zahl der Bäume stimmt für jedes n mit OEIS A000055 überein.
-- **Filter:** float64 mit der rigorosen Schranke ε(n) (1.3·10⁻¹⁰ bei n = 4 bis 1.7·10⁻⁷ bei n = 25). Alle Bäume mit
-  Marge < ε(n) wurden exakt mit `verify/` geprüft. Das war pro n genau ein Baum, nämlich P_n selbst, mit exakt Marge 0.
-- **n ≤ 18:** reproduziert den Befund von Trevisan et al. 2011, bei uns zusätzlich exakt abgesichert. **Neu ist
+- **Completeness:** `gentreeg` (nauty); the number of trees matches OEIS A000055 for every n.
+- **Filter:** float64 with the rigorous bound ε(n) (1.3·10⁻¹⁰ at n = 4 up to 1.7·10⁻⁷ at n = 25). All trees with
+  margin < ε(n) were checked exactly with `verify/`. That was exactly one tree per n, namely P_n itself, with margin
+  exactly 0.
+- **n ≤ 18:** reproduces the finding of Trevisan et al. 2011, here additionally secured exactly. **New is
   n = 19…25.**
-- **Kleinste Marge eines Nicht-Pfads (exakt):** steigt von 0.1716 (n = 4) und liegt ab n ≈ 13 stabil bei etwa 0.3275
-  ([0.327537051586406 ± 5.1·10⁻¹⁶] bei n = 25). Für das Hauptziel gibt es also keinen Hinweis auf eine Annäherung an 0.
-- **Laufzeit:** 12 Prozesse, n = 24 dauerte 241 s, n = 25 dauerte 692 s, also etwa 150 000 Bäume/s. Hochrechnung:
-  n = 26 ca. 35 min, n = 27 ca. 1,7 h, n = 28 ca. 5 h.
+- **Smallest margin of a non-path (exact):** rises from 0.1716 (n = 4) and stays stable at about 0.3275 from n ≈ 13
+  on ([0.327537051586406 ± 5.1·10⁻¹⁶] at n = 25). So for the main target there is no sign of an approach to 0.
+- **Runtime:** 12 processes; n = 24 took 241 s, n = 25 took 692 s, i.e. about 150 000 trees/s. Extrapolation:
+  n = 26 about 35 min, n = 27 about 1.7 h, n = 28 about 5 h.
 
-### Suchprotokoll (2026-12-19)
-- Volltext gelesen: Originalquelle (JSCS 2007, PDF lokal per `pdftotext`), arXiv 2107.09162 (Intro, Thm. 4.1/4.2,
-  Kor. 3.5), arXiv 1205.6487 (Intro), arXiv 2606.30996 (Abschn. 1–3.2, Rest via Zusammenfassung).
-- **„Zitiert von“:** Semantic Scholar API, alle 53 Zitate des Originalpapers bis 2026 gesichtet (Titel).
-  Kein Titel deutet auf Widerlegung oder vollständigen Beweis. Relevante Treffer: 2107.09162, „The Laplacian
-  energy of diameter 4 trees“ (2019), „Laplacian energy of trees with at most 10 vertices“ (2018), „On Radenković
-  and Gutman conjecture for certain classes of trees“, 2606.30996.
-- Websuche: „Radenković Gutman conjecture path maximal/minimal Laplacian energy among trees proof“, „"Laplacian
-  energy" trees path minimal conjecture counterexample OR refuted OR "verified for all trees"“ (extended),
-  „… "20 vertices" OR "n ≤ 20" …“, „… "second-smallest Laplacian energy" P_n(2)“. Kein Gegenbeispiel, kein
-  vollständiger Beweis.
-- arXiv-API (abs:"Laplacian energy" AND abs:tree, abs:"Radenkovic", absteigend nach Datum): nichts Neueres als
+### Search log (2026-12-19)
+- Full text read: original source (JSCS 2007, PDF locally via `pdftotext`), arXiv 2107.09162 (intro, Thm. 4.1/4.2,
+  Cor. 3.5), arXiv 1205.6487 (intro), arXiv 2606.30996 (sections 1–3.2, rest via summary).
+- **"Cited by":** Semantic Scholar API, all 53 citations of the original paper up to 2026 screened (titles).
+  No title suggests a refutation or a complete proof. Relevant hits: 2107.09162, "The Laplacian energy of diameter 4
+  trees" (2019), "Laplacian energy of trees with at most 10 vertices" (2018), "On Radenković and Gutman conjecture
+  for certain classes of trees", 2606.30996.
+- Web searches: "Radenković Gutman conjecture path maximal/minimal Laplacian energy among trees proof", ""Laplacian
+  energy" trees path minimal conjecture counterexample OR refuted OR "verified for all trees"" (extended),
+  "… "20 vertices" OR "n ≤ 20" …", "… "second-smallest Laplacian energy" P_n(2)". No counterexample, no complete
+  proof.
+- arXiv API (abs:"Laplacian energy" AND abs:tree, abs:"Radenkovic", sorted by date descending): nothing newer than
   2606.30996.
-- Nachtrag am 2026-12-19: Trevisan et al. 2011 im Volltext gelesen (PDF vom Owner in `papers/`).
-- Nicht erreichbar: MathSciNet/zbMATH (nicht versucht bzw. kein Zugang), Google Scholar (kein direkter Zugriff).
-- **Ergebnis: bis 2026-12-19 kein publizierter Gegenbeweis gefunden.**
+- Addendum 2026-12-19: Trevisan et al. 2011 read in full (PDF provided by the owner in `papers/`).
+- Not reachable: MathSciNet/zbMATH (not attempted / no access), Google Scholar (no direct access).
+- **Result: no published refutation found as of 2026-12-19.**
 
 ---
 
-## 2. Ersatzkandidat: Graffiti 195
+## 2. Backup candidate: Graffiti 195
 
-Nur verwenden, wenn sich das Hauptziel noch in Phase 0 als widerlegt oder ungeeignet herausstellt bzw. nach
-Rücksprache.
+Only to be used if the main target turns out to be refuted or unsuitable during Phase 0, or after consultation.
 
-**In einem Satz:** In jedem zusammenhängenden Graphen, in dem es insgesamt höchstens so viele Knotenpaare in
-ungerader wie in gerader Distanz gibt, ist der größte Eigenwert höchstens so groß wie die größte Zahl von Knoten,
-die von einem einzelnen Knoten aus in gerader Distanz liegen.
+**In one sentence:** In every connected graph that has in total at most as many vertex pairs at odd distance as at
+even distance, the largest eigenvalue is at most the largest number of vertices that lie at even distance from a
+single vertex.
 
-### Wörtlicher Text der Quelle
-S. Fajtlowicz, *Written on the Wall* (Graffiti-Konjekturenliste, Version Juli 2004, PDF „conj.dvi“, 216 S.). Kopie
-im Repo der Autoren von 2409.18626: `github.com/RoucairolMilo/refutation-COCOON2022/wow-july2004.pdf`. Gelesen als
-gerenderte Seitenbilder.
-- S. 70: „**195.** The maximum eigenvalue ≤ maximum of E.“
-- S. 69, Abschnittsüberschrift für 181–204: „Conjectures for connected graphs in which the sum of components of D
-  is ≤ the sum of components of E (181:204) where E and D are vectors defined in 96.“
-- S. 44: „**96.** Let E (D) be the vector whose ith component is the number of vertices at even (odd) distance from
-  the ith vertex.“
+### Verbatim text of the source
+S. Fajtlowicz, *Written on the Wall* (Graffiti conjecture list, July 2004 version, PDF "conj.dvi", 216 pp.). Copy in
+the repository of the authors of 2409.18626: `github.com/RoucairolMilo/refutation-COCOON2022/wow-july2004.pdf`. Read
+as rendered page images.
+- p. 70: "**195.** The maximum eigenvalue ≤ maximum of E."
+- p. 69, section heading for 181–204: "Conjectures for connected graphs in which the sum of components of D
+  is ≤ the sum of components of E (181:204) where E and D are vectors defined in 96."
+- p. 44: "**96.** Let E (D) be the vector whose ith component is the number of vertices at even (odd) distance from
+  the ith vertex."
 
-### Normierte Form
-- `E(v) = #{u : d(u,v) gerade}` (einschließlich u = v mit Distanz 0, Interpretation), `D(v) = #{u : d(u,v)
-  ungerade}`.
-- Voraussetzungen: zusammenhängend, `Σ_v D(v) ≤ Σ_v E(v)`.
-- **margin(G) = max_v E(v) − λ₁(A(G))**, wobei λ₁ der größte Adjazenz-Eigenwert ist („eigenvalue“ ohne Zusatz
-  steht in WoW für die Adjazenzmatrix, vgl. S. 52).
-- Gleichheit kommt vor, z. B. bei C₄ (λ₁ = 2 = max E). Gleichheit muss also exakt erkannt werden (ganzzahliges
-  max E einsetzen ins charakteristische Polynom).
+### Normalised form
+- `E(v) = #{u : d(u,v) even}` (including u = v with distance 0, interpretation), `D(v) = #{u : d(u,v) odd}`.
+- Preconditions: connected, `Σ_v D(v) ≤ Σ_v E(v)`.
+- **margin(G) = max_v E(v) − λ₁(A(G))**, where λ₁ is the largest adjacency eigenvalue ("eigenvalue" without
+  qualifier refers to the adjacency matrix in WoW, cf. p. 52).
+- Equality occurs, e.g. for C₄ (λ₁ = 2 = max E). Equality must therefore be detected exactly (substitute the integer
+  max E into the characteristic polynomial).
 
-### Bekannter Stand
-- WoW S. 46: Faber und seine Studenten Brewster und Dinneen haben „all at most 10 vertex graphs“ (Faber) mit den
-  gleichen Mitteln getestet. **195 steht in der Liste „which passed their test“.** Dass Brewster/Dinneen
-  ebenfalls genau bis 10 Knoten geprüft haben, ist meine Interpretation und nicht wörtlich belegt.
-- Roucairol & Cazenave (arXiv 2409.18626v1, ECAI-2025-Fassung, Tabelle 1): Status „O“ (offen), 8 Suchalgorithmen,
-  Graphen bis Größe 50, **kein Gegenbeispiel** in 15 min pro Algorithmus. Das ist eine Heuristik und keine Schranke.
-- **Survey Aouchiche & Hansen**, LAA 432 (2010) 2293–2322, doi:10.1016/j.laa.2009.06.015, **Volltext gelesen**
+### Known state
+- WoW p. 46: Faber and his students Brewster and Dinneen tested "all at most 10 vertex graphs" (Faber) by the same
+  means. **195 is in the list of those "which passed their test".** That Brewster/Dinneen also checked exactly up to
+  10 vertices is my interpretation and not documented verbatim.
+- Roucairol & Cazenave (arXiv 2409.18626v1, ECAI 2025 version, Table 1): status "O" (open), 8 search algorithms,
+  graphs up to size 50, **no counterexample** in 15 min per algorithm. That is a heuristic, not a bound.
+- **Survey Aouchiche & Hansen**, LAA 432 (2010) 2293–2322, doi:10.1016/j.laa.2009.06.015, **full text read**
   (`papers/1-s2.0-S0024379509003061-main.pdf`, 2026-12-19).
-  - Tabelle 6, S. 2318, Abschnitt „If Σ_{v∈V} Od(v) ⩽ Σ_{v∈V} Ev(v)“: „195 λ1 ⩽ max(Ev) O“, also Status
+  - Table 6, p. 2318, section "If Σ_{v∈V} Od(v) ⩽ Σ_{v∈V} Ev(v)": "195 λ1 ⩽ max(Ev) O", i.e. status
     **O = open**.
-  - Die Tabelle fasst laut S. 2312 „the Graffiti conjectures concerning graph spectra, according to the Written on
-    the Wall file [50]“ zusammen. Der Status O spiegelt also den WoW-Stand wider und ist keine eigene Prüfung.
-  - Definitionen, S. 2319: „The odd vector Od […] (resp. even vector Ev […]) […] is the number of vertices at odd
-    (resp. even) distances from v“. Ob v selbst mitzählt, lässt auch der Survey offen.
-  - Fazit: Formulierung und Voraussetzung stimmen mit WoW überein, an der normierten Form ändert sich nichts.
-- Suche: „Graffiti conjecture 195 …“, arXiv-API `abs:Graffiti`. Keine Arbeit zu 195 gefunden.
-- **Ergebnis: bis 2026-12-19 kein publizierter Gegenbeweis gefunden.**
+  - According to p. 2312 the table summarises "the Graffiti conjectures concerning graph spectra, according to the
+    Written on the Wall file [50]". The status O therefore reflects the WoW state and is not an independent check.
+  - Definitions, p. 2319: "The odd vector Od […] (resp. even vector Ev […]) […] is the number of vertices at odd
+    (resp. even) distances from v". Whether v itself counts is left open by the survey as well.
+  - Conclusion: statement and precondition agree with WoW; nothing changes in the normalised form.
+- Search: "Graffiti conjecture 195 …", arXiv API `abs:Graffiti`. No paper on 195 found.
+- **Result: no published refutation found as of 2026-12-19.**
 
-### Ab welchem n suchen?
-- geng `-c` n ≤ 10 als Abgleich (sollte nach WoW nichts finden).
-- n = 11 (ca. 10⁹ zusammenhängende Graphen) ist grenzwertig, erst nach einem Laufzeittest.
-- Danach Heuristik ab n = 12. Interessant ist der fast reguläre Bereich mit Durchmesser 2 und Grad ≈ n/2, dort
-  sind beide Seiten etwa n/2.
+### From which n to search?
+- geng `-c` n ≤ 10 as a cross-check (should find nothing according to WoW).
+- n = 11 (about 10⁹ connected graphs) is borderline, only after a runtime test.
+- Then heuristic from n = 12. Interesting is the almost regular region with diameter 2 and degree ≈ n/2, where both
+  sides are about n/2.
 
 ---
 
-## 3. Benchmark (bereits widerlegt): Graffiti 197
+## 3. Benchmark (already refuted): Graffiti 197
 
-### Wörtlicher Text der Quelle
-- *Written on the Wall*, S. 71: „**197.** - 2-nd smallest eigenvalue ≤ range of eigenvalues of the gravity matrix.“
-  Abschnitt 181:204 wie oben: **zusammenhängend und ΣD ≤ ΣE**.
-- Gravity-Matrix, WoW S. 52: „the matrix indexed by vertices of G whose (u,v)-th entry is 0 if u = v or there is no
-  path joining u to v, and otherwise it is (1/(n-1))(deg(u)*deg(v)/d(u,v))“.
-- Widerlegung: M. Roucairol, T. Cazenave, *Refutation of Spectral Graph Theory Conjectures with Search Algorithms*,
-  arXiv [2409.18626](https://arxiv.org/abs/2409.18626) v1 (27.09.2024), ECAI-2025-Fassung
-  (<https://www.lamsade.dauphine.fr/~cazenave/papers/ConjectureRefutationECAI2025.pdf>), Abschn. 5.1: „our algorithms
-  find a counterexample with the cycle of length 17“. Angegeben sind „λ_{n−1} ≈ −1.9659, and the range of
-  eigenvalues of the gravity matrix is approximately 1.7035“ sowie „Cycles of size 21 and 25 also refute
-  Graffiti 197“.
+### Verbatim text of the source
+- *Written on the Wall*, p. 71: "**197.** - 2-nd smallest eigenvalue ≤ range of eigenvalues of the gravity matrix."
+  Section 181:204 as above: **connected and ΣD ≤ ΣE**.
+- Gravity matrix, WoW p. 52: "the matrix indexed by vertices of G whose (u,v)-th entry is 0 if u = v or there is no
+  path joining u to v, and otherwise it is (1/(n-1))(deg(u)*deg(v)/d(u,v))".
+- Refutation: M. Roucairol, T. Cazenave, *Refutation of Spectral Graph Theory Conjectures with Search Algorithms*,
+  arXiv [2409.18626](https://arxiv.org/abs/2409.18626) v1 (2024-09-27), ECAI 2025 version
+  (<https://www.lamsade.dauphine.fr/~cazenave/papers/ConjectureRefutationECAI2025.pdf>), sect. 5.1: "our algorithms
+  find a counterexample with the cycle of length 17". Stated are "λ_{n−1} ≈ −1.9659, and the range of eigenvalues of
+  the gravity matrix is approximately 1.7035" as well as "Cycles of size 21 and 25 also refute Graffiti 197".
 
-### ⚠️ Formalisierungsfallen (im Volltext gefunden, für das Projekt zentral)
-1. **Das „-“ ist ein Minuszeichen.** Die Paper-Fassung „2nd smallest eigenvalue ≤ range …“ ist mit den eigenen
-   Zahlen des Papers (−1.9659 ≤ 1.7035) **gar nicht verletzt**. Gemeint ist **−λ_{n−1} ≤ range**, vgl. das
-   gleiche Muster in WoW 199 und 207 („- smallest eigenvalue ≤ …“). Dann gilt 1.9659 > 1.7035, also Verletzung.
-2. **Die Voraussetzung ΣD ≤ ΣE fehlt im Paper**, erklärt aber dessen Muster „cycles of size 1+4n“:
-   - C_{4k+1}: Maximaldistanz 2k ist gerade, also E(v) = 2k+1 > D(v) = 2k. Voraussetzung erfüllt.
-   - C_{4k+3}: D(v) = 2k+2 > E(v) = 2k+1. Voraussetzung verletzt.
-   - Deshalb ist z. B. C₁₅ trotz negativer Rohmarge **kein** gültiges Gegenbeispiel. Genau diese Falle (eine
-     Voraussetzung prüfen, die die Quelle nicht nennt) soll der Verifier abdecken.
-3. **„2-nd smallest“ mit oder ohne Vielfachheit?** Bei C₁₇ ist der kleinste Eigenwert doppelt. Mit Vielfachheit ist
-   λ_{n−1} = 2cos(16π/17) ≈ −1.9659 und es liegt eine Verletzung vor. Mit dem zweitkleinsten *verschiedenen* Wert
-   ≈ −1.7004 ist die Marge +0.0031, also **keine** Verletzung. **C₂₁ verletzt unter beiden Lesarten.**
-4. **„range“:** Roucairol & Cazenave verwenden die übliche Spannweite max − min. Der Survey von Aouchiche & Hansen
-   definiert „range“ als Anzahl der verschiedenen Werte. Unter dieser Definition finden Roucairol & Cazenave **kein**
-   Gegenbeispiel zu 197.
-5. **Bestätigung durch den Survey** (Volltext gelesen am 2026-12-19):
-   - Tabelle 6, S. 2318, Abschnitt „If Σ_{v∈V} Od(v) ⩽ Σ_{v∈V} Ev(v)“: „197 −λn−1 ⩽ Rg(Λ(Gr)) O“. Das
-     **bestätigt das Minuszeichen und die Voraussetzung** (Punkte 1 und 2).
-   - S. 2312: „The range Rg(Vec) of the vector Vec is the number of its distinct entries. The scope Sp(Vec) is the
-     difference between its maximum and minimum values“. Der Survey formalisiert 197 also mit der *Anzahl* der
-     verschiedenen Werte. Unsere Lesart (max − min, also Sp in der Notation des Surveys) folgt Roucairol & Cazenave
-     und dem Wortlaut „range“ in WoW. Das bleibt eine **dokumentierte Interpretationsentscheidung**.
-   - S. 2319: Der Survey definiert die Gravity-Matrix als „Gr_uv = (d(u) · d(v) · d(u, v))“, ohne Faktor 1/(n−1) und
-     *mal* statt *geteilt durch* d(u,v). Das weicht von WoW S. 52 ab. Wir folgen WoW, wie es auch das Erratum von
-     Roucairol & Cazenave tut.
-6. **Zählt v selbst zu E(v)?** (gefunden in Phase 1 am 2026-12-19) WoW Nr. 96 und der Survey sagen nur „number of
-   vertices at even distance“. Distanz 0 ist gerade, dann gehört v dazu („inklusiv“). Der Code von Roucairol &
-   Cazenave zählt v **nicht** mit: `even_vec` in `refutationGBR/src/models/conjectures/invariants.rs` prüft
-   `if vert != vert2`. Das hat Folgen:
-   - Inklusiv gilt für **jeden geraden Kreis ΣD = ΣE**, die Voraussetzung ist also erfüllt. **C₁₆ verletzt dann beide
-     Eigenwert-Lesarten**, mit exakt zertifizierter Marge [−0.0598225570860656 ± 2.5e-17]. Damit ist C₁₆ unter der
-     inklusiven Konvention der kleinste Kreis, der ein Gegenbeispiel ist.
-   - Exklusiv ist ΣE = 112 < ΣD = 128, C₁₆ fällt also aus der Voraussetzung. Dann ist C₁₇ der kleinste Kreis, wie
-     publiziert.
-   - Für die inklusive Lesart spricht: WoW 322 („Inverse Even“ = Σ 1/Ev(v)) wäre sonst für K₂ eine Division durch
-     null.
-   - In den gelesenen Quellen wird C₁₆ nicht erwähnt. 197 ist ohnehin schon widerlegt, wir beanspruchen also
-     **keine neue Widerlegung**, sondern nur einen konventionsabhängigen kleineren Kreis.
+### ⚠️ Formalisation traps (found in the full text, central to the project)
+1. **The "-" is a minus sign.** The paper's version "2nd smallest eigenvalue ≤ range …" is **not violated at all**
+   with the paper's own numbers (−1.9659 ≤ 1.7035). What is meant is **−λ_{n−1} ≤ range**, cf. the same pattern in
+   WoW 199 and 207 ("- smallest eigenvalue ≤ …"). Then 1.9659 > 1.7035, i.e. a violation.
+2. **The precondition ΣD ≤ ΣE is missing in the paper**, but it explains the paper's pattern "cycles of size 1+4n":
+   - C_{4k+1}: maximum distance 2k is even, so E(v) = 2k+1 > D(v) = 2k. Precondition satisfied.
+   - C_{4k+3}: D(v) = 2k+2 > E(v) = 2k+1. Precondition violated.
+   - That is why e.g. C₁₅ is **not** a valid counterexample despite a negative raw margin. Exactly this trap
+     (checking a precondition that the source does not mention) is what the verifier is meant to cover.
+3. **"2-nd smallest" with or without multiplicity?** In C₁₇ the smallest eigenvalue is double. With multiplicity,
+   λ_{n−1} = 2cos(16π/17) ≈ −1.9659 and there is a violation. With the second smallest *distinct* value ≈ −1.7004 the
+   margin is +0.0031, i.e. **no** violation. **C₂₁ violates under both readings.**
+4. **"range":** Roucairol & Cazenave use the usual range max − min. The survey by Aouchiche & Hansen defines "range"
+   as the number of distinct values. Under that definition Roucairol & Cazenave find **no** counterexample to 197.
+5. **Confirmation by the survey** (full text read on 2026-12-19):
+   - Table 6, p. 2318, section "If Σ_{v∈V} Od(v) ⩽ Σ_{v∈V} Ev(v)": "197 −λn−1 ⩽ Rg(Λ(Gr)) O". This **confirms the
+     minus sign and the precondition** (points 1 and 2).
+   - p. 2312: "The range Rg(Vec) of the vector Vec is the number of its distinct entries. The scope Sp(Vec) is the
+     difference between its maximum and minimum values". The survey thus formalises 197 with the *number* of distinct
+     values. Our reading (max − min, i.e. Sp in the survey's notation) follows Roucairol & Cazenave and the wording
+     "range" in WoW. This remains a **documented interpretation decision**.
+   - p. 2319: the survey defines the gravity matrix as "Gr_uv = (d(u) · d(v) · d(u, v))", without the factor 1/(n−1)
+     and *times* instead of *divided by* d(u,v). This deviates from WoW p. 52. We follow WoW, as does the erratum of
+     Roucairol & Cazenave.
+6. **Does v itself count in E(v)?** (found in Phase 1 on 2026-12-19) WoW no. 96 and the survey only say "number of
+   vertices at even distance". Distance 0 is even, so v belongs to it ("inclusive"). The code of Roucairol &
+   Cazenave does **not** count v: `even_vec` in `refutationGBR/src/models/conjectures/invariants.rs` checks
+   `if vert != vert2`. Consequences:
+   - Inclusive, **every even cycle has ΣD = ΣE**, so the precondition is satisfied. **C₁₆ then violates both
+     eigenvalue readings**, with exactly certified margin [−0.0598225570860656 ± 2.5e-17]. So under the inclusive
+     convention C₁₆ is the smallest cycle that is a counterexample.
+   - Exclusive, ΣE = 112 < ΣD = 128, so C₁₆ fails the precondition. Then C₁₇ is the smallest cycle, as published.
+   - In favour of the inclusive reading: WoW 322 ("Inverse Even" = Σ 1/Ev(v)) would otherwise be a division by zero
+     for K₂.
+   - C₁₆ is not mentioned in the sources read. 197 is already refuted anyway, so we claim **no new refutation**, only
+     a convention-dependent smaller cycle.
 
-**Unsere normierte Form (umgesetzt in `conjectures/graffiti_197.py`):**
-- `margin(G) = (max spec Gr − min spec Gr) + λ(A)`, wobei λ je nach Lesart der zweitkleinste Adjazenz-Eigenwert
-  *mit* Vielfachheit (`mult`) oder der zweitkleinste *verschiedene* (`distinct`) ist.
-- Gemeinsame Voraussetzungen: zusammenhängend, n ≥ 2. Pro Lesart kommt ΣD ≤ ΣE dazu, mit E(v) ohne v (`excl`) bzw.
-  mit v (`incl`).
-- Daraus ergeben sich **vier Lesarten**: `mult_excl` (primär, reproduziert Roucairol & Cazenave), `distinct_excl`,
-  `mult_incl` und `distinct_incl`.
-- Gr hat rationale Einträge. Mit dem Hauptnenner multipliziert ergibt sich eine ganzzahlige Matrix, also ist auch
-  hier ein exaktes charakteristisches Polynom über ℤ möglich.
+**Our normalised form (implemented in `conjectures/graffiti_197.py`):**
+- `margin(G) = (max spec Gr − min spec Gr) + λ(A)`, where λ is, depending on the reading, the second smallest
+  adjacency eigenvalue *with* multiplicity (`mult`) or the second smallest *distinct* one (`distinct`).
+- Common preconditions: connected, n ≥ 2. Per reading, ΣD ≤ ΣE is added, with E(v) excluding v (`excl`) or
+  including v (`incl`).
+- This gives **four readings**: `mult_excl` (primary, reproduces Roucairol & Cazenave), `distinct_excl`,
+  `mult_incl` and `distinct_incl`.
+- Gr has rational entries. Multiplied by the common denominator it becomes an integer matrix, so an exact
+  characteristic polynomial over ℤ is possible here too.
 
-### Nachrechnung (Phase 0, Wegwerf-Rechnung)
-Die Rechnung war ein einzelner stdlib-Ausdruck im Scratchpad und ist **kein Projektcode**. Sie nutzt die analytische
-Zirkulanten-Formel, ist also nur float und noch nicht exakt verifiziert.
+### Recomputation (Phase 0, throwaway computation)
+The computation was a single stdlib expression in the scratchpad and is **not project code**. It uses the analytic
+circulant formula, so it is float only and was not yet exactly verified.
 
-| Graph | ΣD ≤ ΣE? | λ_{n−1} (mit Vielf.) | 2. versch. EW | range(Gr) | margin (mit Vielf.) | margin (verschieden) |
+| Graph | ΣD ≤ ΣE? | λ_{n−1} (with mult.) | 2nd distinct EV | range(Gr) | margin (with mult.) | margin (distinct) |
 |---|---|---|---|---|---|---|
-| C₁₃ | ja | −1.9419 | −1.4970 | 2.0910 | +0.149 | +0.594 |
-| C₁₅ | **nein** | −1.9563 | −1.6180 | 1.8743 | −0.082 (ungültig) | +0.256 |
-| C₁₆ | nur inkl. | −1.8478 | −1.8478 | 1.7879 | −0.060 | −0.060 |
-| **C₁₇** | ja | −1.9659 | −1.7004 | **1.7035** | **−0.262** | +0.003 |
-| **C₂₁** | ja | −1.9777 | −1.8019 | 1.4478 | **−0.530** | **−0.354** |
-| C₂₅ | ja | −1.9842 | −1.8596 | 1.2648 | −0.719 | −0.595 |
+| C₁₃ | yes | −1.9419 | −1.4970 | 2.0910 | +0.149 | +0.594 |
+| C₁₅ | **no** | −1.9563 | −1.6180 | 1.8743 | −0.082 (invalid) | +0.256 |
+| C₁₆ | incl. only | −1.8478 | −1.8478 | 1.7879 | −0.060 | −0.060 |
+| **C₁₇** | yes | −1.9659 | −1.7004 | **1.7035** | **−0.262** | +0.003 |
+| **C₂₁** | yes | −1.9777 | −1.8019 | 1.4478 | **−0.530** | **−0.354** |
+| C₂₅ | yes | −1.9842 | −1.8596 | 1.2648 | −0.719 | −0.595 |
 
-Die Werte des Papers (−1.9659 und 1.7035) sind reproduziert.
+The paper's values (−1.9659 and 1.7035) are reproduced.
 
-Die Zeile C₁₆ ist in Phase 1 dazugekommen und exakt verifiziert. Die C₁₅-Spalte „ΣD ≤ ΣE?“ gilt für beide
-Konventionen.
+The C₁₆ row was added in Phase 1 and is exactly verified. The C₁₅ "ΣD ≤ ΣE?" column holds for both conventions.
 
-**Benchmark-Graphen** (seit Phase 1 exakt verifiziert, gespeichert in `counterexamples/graffiti_197/`, nachprüfbar mit
+**Benchmark graphs** (exactly verified since Phase 1, stored in `counterexamples/graffiti_197/`, re-checkable with
 `make verify`):
 
-| Graph | `mult_excl` | `distinct_excl` | `mult_incl` | `distinct_incl` | Rolle |
+| Graph | `mult_excl` | `distinct_excl` | `mult_incl` | `distinct_incl` | Role |
 |---|---|---|---|---|---|
-| **C₁₇** | Gegenbeispiel | gilt | Gegenbeispiel | gilt | Demo-Fall, das publizierte Gegenbeispiel |
-| **C₂₁** | Gegenbeispiel | Gegenbeispiel | Gegenbeispiel | Gegenbeispiel | in allen vier Lesarten robust |
-| **C₁₆** | Voraussetzung verletzt | Voraussetzung verletzt | Gegenbeispiel | Gegenbeispiel | zeigt die Abhängigkeit von der Konvention |
+| **C₁₇** | counterexample | holds | counterexample | holds | demo case, the published counterexample |
+| **C₂₁** | counterexample | counterexample | counterexample | counterexample | robust in all four readings |
+| **C₁₆** | precondition violated | precondition violated | counterexample | counterexample | shows the dependence on the convention |
 
-**Negativfälle für die Regressionstests:** C₁₃ (Marge > 0), C₁₅ (Voraussetzung in beiden Konventionen verletzt) und
-C₁₇ + C₃ (nicht zusammenhängend).
+**Negative cases for the regression tests:** C₁₃ (margin > 0), C₁₅ (precondition violated in both conventions) and
+C₁₇ + C₃ (not connected).
 
-Ein zweiter Benchmark ist bewusst **nicht** aufgenommen. Die Kandidaten (Graffiti 29/30/289/301 aus 2409.18626,
-Wagners AGX-Vermutung λ₁ + μ ≥ √(n−1) + 1) sind im Volltext nicht gegen WoW bzw. die Originalquelle geprüft. Gerade
-197 zeigt, dass die Paper-Formulierungen nicht ungeprüft übernommen werden dürfen.
+A second benchmark was deliberately **not** included. The candidates (Graffiti 29/30/289/301 from 2409.18626,
+Wagner's AGX conjecture λ₁ + μ ≥ √(n−1) + 1) have not been checked in full text against WoW or the original source.
+197 in particular shows that the paper formulations must not be adopted unchecked.
 
 ---
 
-## 4. Verworfene Kandidaten
+## 4. Rejected candidates
 
-| Kandidat | Grund |
+| Candidate | Reason |
 |---|---|
-| Graffiti 284 (WOW-284, δ* ≤ −λ_min(D), Taillenweite ≥ 5) | **Widerlegt**: Petkov, arXiv 2607.27452v3 (15.12.2026), Hoffman–Singleton-Graph und induzierte Teilgraphen ab 38 Knoten (Abstract und Teile im Volltext via Subagent) |
-| Elphick–Farber–Goldberg–Wocjan s⁺, s⁻ ≥ n−1 | Beweis behauptet: Liu, Tang, Zhang, arXiv 2607.18031 (nur Snippet, nicht gelesen). Zudem stark umkämpft |
-| Brouwers Vermutung (Σ der k größten Laplace-EW ≤ m + k(k+1)/2) | Beweis behauptet (Kothari–Tudose 2026, nicht gelesen, unbestätigt). Geprüft bis n ≤ 10/11. Zahlreiche RL-Angriffe (Wagner-Framework). Hohe Konkurrenz, geringer Mehrwert |
-| Graffiti 322, 290 | Definitionsstreit („range“ bzw. „gravity“) laut Erratum 2409.18626, Abschn. 5.2. Hohes Risiko einer Fehlformalisierung |
-| Graffiti 197 | Bereits widerlegt, daher Benchmark |
-| AGX: λ₁·π ≤ n−1, a·π ≥ …, λ₁ − α ≥ √(n−1) − n + 1, R + α ≤ n − 1 + √(n−1); Liu et al. M₂^m-Baumvermutungen | Laut Vito & Stefanus (arXiv 2306.07956v2, Abstract) 2023 widerlegt („refutes six open conjectures“) |
-| AGX λ₁ + μ ≥ √(n−1) + 1; Favaron λ₂ ≤ Hc | Bereits widerlegt (Wagner 2021 bzw. Roucairol & Cazenave), höchstens Benchmark |
-| Radenković–Gutman Rule 6 (P_n(2) hat die zweitkleinste LE, n ≥ 13) | Mit dem Hauptziel korreliert, daher kein unabhängiger Ersatz. Status nicht recherchiert |
-| TxGraffiti-Vermutungen (arXiv 2409.19379) | Nicht im Volltext geprüft. Überwiegend NP-schwere Invarianten (Unabhängigkeit, Dominanz), passt nicht zu spektral/topologisch |
-| Erdős-/OEIS-Probleme | Non-Goal laut CLAUDE.md |
+| Graffiti 284 (WOW-284, δ* ≤ −λ_min(D), girth ≥ 5) | **Refuted**: Petkov, arXiv 2607.27452v3 (2026-12-15), Hoffman–Singleton graph and induced subgraphs from 38 vertices (abstract and parts of the full text via subagent) |
+| Elphick–Farber–Goldberg–Wocjan s⁺, s⁻ ≥ n−1 | Proof claimed: Liu, Tang, Zhang, arXiv 2607.18031 (snippet only, not read). Also heavily contested |
+| Brouwer's conjecture (Σ of the k largest Laplacian EVs ≤ m + k(k+1)/2) | Proof claimed (Kothari–Tudose 2026, not read, unconfirmed). Checked up to n ≤ 10/11. Numerous RL attacks (Wagner framework). High competition, little added value |
+| Graffiti 322, 290 | Definition dispute ("range" / "gravity") according to the erratum of 2409.18626, sect. 5.2. High risk of misformalisation |
+| Graffiti 197 | Already refuted, hence benchmark |
+| AGX: λ₁·π ≤ n−1, a·π ≥ …, λ₁ − α ≥ √(n−1) − n + 1, R + α ≤ n − 1 + √(n−1); Liu et al. M₂^m tree conjectures | Refuted in 2023 according to Vito & Stefanus (arXiv 2306.07956v2, abstract) ("refutes six open conjectures") |
+| AGX λ₁ + μ ≥ √(n−1) + 1; Favaron λ₂ ≤ Hc | Already refuted (Wagner 2021 / Roucairol & Cazenave), at most a benchmark |
+| Radenković–Gutman Rule 6 (P_n(2) has the second smallest LE, n ≥ 13) | Correlated with the main target, so not an independent backup. Status not researched |
+| TxGraffiti conjectures (arXiv 2409.19379) | Not checked in full text. Mostly NP-hard invariants (independence, domination), does not fit spectral/topological |
+| Erdős / OEIS problems | Non-goal of the project |
 
 ---
 
-## 5. Gesamt-Suchprotokoll (2026-12-19)
+## 5. Overall search log (2026-12-19)
 
-**Volltext gelesen:**
-- arXiv 2409.18626v1 (HTML, via Subagent)
-- ECAI-2025-PDF von Roucairol & Cazenave (lokal, `pdftotext`, Abschn. 5 und Tabelle 1)
-- *Written on the Wall* (Juli 2004, Seitenbilder S. 40, 44, 46, 52, 62, 69–71)
-- Radenković & Gutman 2007 (lokal, `pdftotext`)
-- arXiv 2107.09162 (Teile, via Subagent)
-- arXiv 1205.6487 (Intro, via Subagent)
-- arXiv 2606.30996 (Teile, via Subagent)
-- arXiv 2607.27452v3 (erste ca. 40k Zeichen, via Subagent)
-- arXiv 2306.07956v2 (Abschn. IV, via Subagent)
-- **Nachtrag 2026-12-19:** Trevisan et al., AML 24 (2011) 918–923, vollständig gelesen (`papers/AML3477.pdf`, per
+**Read in full text:**
+- arXiv 2409.18626v1 (HTML, via subagent)
+- ECAI 2025 PDF by Roucairol & Cazenave (local, `pdftotext`, sect. 5 and Table 1)
+- *Written on the Wall* (July 2004, page images pp. 40, 44, 46, 52, 62, 69–71)
+- Radenković & Gutman 2007 (local, `pdftotext`)
+- arXiv 2107.09162 (parts, via subagent)
+- arXiv 1205.6487 (intro, via subagent)
+- arXiv 2606.30996 (parts, via subagent)
+- arXiv 2607.27452v3 (first ~40k characters, via subagent)
+- arXiv 2306.07956v2 (sect. IV, via subagent)
+- **Addendum 2026-12-19:** Trevisan et al., AML 24 (2011) 918–923, read completely (`papers/AML3477.pdf`, via
   `pdftotext`)
-- **Nachtrag 2026-12-19:** Aouchiche & Hansen, LAA 432 (2010) 2293–2322, gelesen: Tabelle 6 und die Definitionen im
-  Anhang, S. 2312–2319 (`papers/1-s2.0-S0024379509003061-main.pdf`). Beide PDFs hat der Owner bereitgestellt,
-  weil ScienceDirect (HTTP 403) und GERAD (kein PDF) nicht erreichbar waren.
+- **Addendum 2026-12-19:** Aouchiche & Hansen, LAA 432 (2010) 2293–2322, read: Table 6 and the definitions in the
+  appendix, pp. 2312–2319 (`papers/1-s2.0-S0024379509003061-main.pdf`). Both PDFs were provided by the owner because
+  ScienceDirect (HTTP 403) and GERAD (no PDF) were not reachable.
 
-**Nicht erreichbar:**
-- ECAI-PDF über WebFetch (Binärdaten, daher lokal extrahiert)
+**Not reachable:**
+- ECAI PDF via WebFetch (binary data, therefore extracted locally)
 
-**Websuchen:**
+**Web searches:**
 - Graffiti 197 counterexample
 - Elphick-Farber-Goldberg-Wocjan s⁺ status
 - Radenković–Gutman path Laplacian energy proof
@@ -347,13 +339,13 @@ Wagners AGX-Vermutung λ₁ + μ ≥ √(n−1) + 1) sind im Volltext nicht gege
 - "second-smallest Laplacian energy" P_n(2)
 
 **APIs:**
-- Semantic Scholar: Zitate von DOI 10.2298/JSC0712343R (53 Treffer gesichtet)
-- arXiv API: `abs:"Laplacian energy" AND abs:tree`, `abs:Graffiti`, `abs:"Radenkovic"`, absteigend nach Datum
+- Semantic Scholar: citations of DOI 10.2298/JSC0712343R (53 hits screened)
+- arXiv API: `abs:"Laplacian energy" AND abs:tree`, `abs:Graffiti`, `abs:"Radenkovic"`, sorted by date descending
 
-**Nicht genutzt:** MathSciNet und zbMATH. Google Scholar „zitiert von“ ist durch Semantic Scholar ersetzt.
+**Not used:** MathSciNet and zbMATH. Google Scholar "cited by" was replaced by Semantic Scholar.
 
-**Zeitaufwand Phase 0:** ca. 1,5–2 h.
+**Time spent on Phase 0:** about 1.5–2 h.
 
 ---
 
-**STOPP. Phase 1 beginnt erst nach dem OK des Owners.**
+*(Phase 0 ended here with a stop; Phase 1 started only after the owner's approval.)*

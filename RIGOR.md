@@ -1,55 +1,54 @@
-# RIGOR.md: Warum „kein Gegenbeispiel bis n = N“ für das Hauptziel belastbar ist
+# RIGOR.md: Why "no counterexample up to n = N" is reliable for the main target
 
-Gilt für die vollständige Suche zur Vermutung von Radenković–Gutman: LE(P_n) ≤ LE(T) für alle Bäume T mit n Knoten.
-Die Suche selbst steckt in `search/complete_trees.py`, die Orchestrierung in `pipeline/complete_trees.py`, die
-Ergebnisse liegen in `results/`.
+Applies to the complete search for the Radenković–Gutman conjecture: LE(P_n) ≤ LE(T) for all trees T with n vertices.
+The search itself is in `search/complete_trees.py`, the orchestration in `pipeline/complete_trees.py`, the results
+are in `results/`.
 
-Wir schreiben „kein Gegenbeispiel unter allen Bäumen mit n Knoten“ nur dann, wenn **alle drei** Bedingungen gelten:
+We write "no counterexample among all trees with n vertices" only if **all three** conditions hold:
 
-1. **Vollständigkeit.** `gentreeg` (nauty) erzeugt jeden Baum mit n Knoten genau einmal bis auf Isomorphie. Wir
-   zählen die erzeugten Bäume und vergleichen mit OEIS A000055(n). Weicht die Zahl ab, gibt es keine Aussage. Bei
-   paralleler Ausführung über `res/mod` werden die Zählungen der Teilmengen addiert. Ein Test prüft, dass die
-   Teilmengen disjunkt sind und zusammen alles abdecken.
-2. **Float-Filter mit bewiesener Fehlerschranke.** Für jeden Baum berechnen wir
-   `m̂(T) = LÊ(T) − LÊ(P_n)` in float64 (gebündeltes `numpy.linalg.eigvalsh`, LAPACK). Jeder Baum mit
-   `m̂(T) < ε(n)` geht in die exakte Prüfung (3). Dasselbe gilt für jeden Baum mit nicht-endlichem Wert. Gilt
-   `|m̂(T) − m(T)| < ε(n)` für alle T, dann landet jeder Baum mit wahrer Marge m(T) < 0 sicher in (3).
-3. **Exakte Prüfung.** `verify/` berechnet das charakteristische Polynom über ℤ und isoliert die Nullstellen mit
-   Arb. Ein Kandidat gilt nur dann als „hält“, wenn das Arb-Intervall der Marge vollständig ≥ 0 liegt oder die Marge
-   exakt 0 ist. Exakt 0 bedeutet: dasselbe Laplace-Polynom wie P_n, also T ≅ P_n. Ein `UNDECIDED` oder
-   `COUNTEREXAMPLE` hebt die Aussage für dieses n auf.
+1. **Completeness.** `gentreeg` (nauty) generates every tree with n vertices exactly once up to isomorphism. We
+   count the generated trees and compare with OEIS A000055(n). If the number differs, no statement is made. In
+   parallel runs over `res/mod`, the counts of the parts are added. A test checks that the parts are disjoint and
+   together cover everything.
+2. **Float filter with a proven error bound.** For every tree we compute
+   `m̂(T) = LÊ(T) − LÊ(P_n)` in float64 (batched `numpy.linalg.eigvalsh`, LAPACK). Every tree with
+   `m̂(T) < ε(n)` goes to the exact check (3). The same holds for every tree with a non-finite value. If
+   `|m̂(T) − m(T)| < ε(n)` for all T, then every tree with true margin m(T) < 0 is guaranteed to reach (3).
+3. **Exact check.** `verify/` computes the characteristic polynomial over ℤ and isolates the roots with Arb. A
+   candidate counts as "holds" only if the Arb interval of the margin lies entirely ≥ 0 or the margin is exactly 0.
+   Exactly 0 means: the same Laplacian polynomial as P_n, i.e. T ≅ P_n. An `UNDECIDED` or `COUNTEREXAMPLE` voids the
+   statement for that n.
 
-## Fehlerschranke ε(n)
+## Error bound ε(n)
 
-u = 2⁻⁵³ ist die Rundungseinheit von IEEE-double. Die Schranke wird in `search/complete_trees.py` berechnet
+u = 2⁻⁵³ is the unit roundoff of IEEE double. The bound is computed in `search/complete_trees.py`
 (`le_error_bound`, `epsilon`).
 
-**Eigenwerte.** Die Laplace-Matrix L hat ganzzahlige Einträge mit Betrag ≤ n und ist in float64 exakt darstellbar.
-Der symmetrische Eigenlöser von LAPACK ist rückwärtsstabil. Die berechneten Eigenwerte μ̂_i sind also die exakten
-Eigenwerte von L + E mit ‖E‖₂ ≤ p(n)·u·‖L‖₂ (LAPACK Users' Guide, 3. Aufl., Abschn. 4.7; Golub & Van Loan,
-Abschn. 8.3/8.4). Nach Weyl gilt `|μ̂_i − μ_i| ≤ ‖E‖₂` für die sortierten Eigenwerte. Dabei verwenden wir:
+**Eigenvalues.** The Laplacian matrix L has integer entries of absolute value ≤ n and is exactly representable in
+float64. LAPACK's symmetric eigensolver is backward stable. The computed eigenvalues μ̂_i are therefore the exact
+eigenvalues of L + E with ‖E‖₂ ≤ p(n)·u·‖L‖₂ (LAPACK Users' Guide, 3rd ed., sect. 4.7; Golub & Van Loan,
+sect. 8.3/8.4). By Weyl, `|μ̂_i − μ_i| ≤ ‖E‖₂` for the sorted eigenvalues. We use:
 
-- **‖L‖₂ ≤ 2Δ ≤ 2(n−1).** Die Gershgorin-Kreise sind [d_v − d_v, d_v + d_v].
-- **p(n) := n².** LAPACK beschreibt p(n) nur als „modestly growing function“, in seinen eigenen Fehlerschranken
-  rechnet es praktisch mit p(n) ≈ 1. n² ist bewusst pessimistisch.
+- **‖L‖₂ ≤ 2Δ ≤ 2(n−1).** The Gershgorin discs are [d_v − d_v, d_v + d_v].
+- **p(n) := n².** LAPACK describes p(n) only as a "modestly growing function"; in its own error bounds it
+  effectively uses p(n) ≈ 1. n² is deliberately pessimistic.
 
-Also gilt `δ_eig = n² · u · 2(n−1)` pro Eigenwert.
+Hence `δ_eig = n² · u · 2(n−1)` per eigenvalue.
 
-**Laplace-Energie.** `LE = Σ_i |μ_i − d̄|` mit d̄ = 2(n−1)/n.
-- d̄ wird einmal gerundet: Fehler ≤ 2u.
-- |·| ist 1-Lipschitz, also verschiebt jeder Summand sich durch Eigenwert- und d̄-Fehler um höchstens `δ_eig + 2u`.
-- Subtraktion und Betrag: Summand ≤ 2n, relativer Fehler ≤ u, also ≤ 2n·u.
-- Rekursive Summation von n nichtnegativen Termen, jeder ≤ 2n: Fehler ≤ n·u·Σ ≤ 2n³·u.
+**Laplacian energy.** `LE = Σ_i |μ_i − d̄|` with d̄ = 2(n−1)/n.
+- d̄ is rounded once: error ≤ 2u.
+- |·| is 1-Lipschitz, so each summand moves by at most `δ_eig + 2u` due to eigenvalue and d̄ errors.
+- Subtraction and absolute value: summand ≤ 2n, relative error ≤ u, so ≤ 2n·u.
+- Recursive summation of n non-negative terms, each ≤ 2n: error ≤ n·u·Σ ≤ 2n³·u.
 
-Insgesamt:
+In total:
 
     B(n) = n · (δ_eig + 2u + 2n·u) + 2n³·u          (le_error_bound)
 
-LÊ(P_n) wird aus der geschlossenen Form μ_k = 2 − 2cos(πk/n) berechnet. Deren Fehler (wenige ulp pro Term) ist viel
-kleiner als B(n), deshalb setzen wir für den Pfad ebenfalls B(n) an. Die letzte Subtraktion hat |m| ≤ 4n², also einen
-Fehler ≤ 4n²·u. Damit:
+LÊ(P_n) is computed from the closed form μ_k = 2 − 2cos(πk/n). Its error (a few ulp per term) is much smaller than
+B(n), so we use B(n) for the path as well. The final subtraction has |m| ≤ 4n², hence an error ≤ 4n²·u. Therefore:
 
-    |m̂ − m| ≤ 2·B(n) + 4n²·u,        ε(n) := S · (2·B(n) + 4n²·u)   mit Sicherheitsfaktor S = 1000.
+    |m̂ − m| ≤ 2·B(n) + 4n²·u,        ε(n) := S · (2·B(n) + 4n²·u)   with safety factor S = 1000.
 
 | n | ε(n) |
 |---|---|
@@ -57,26 +56,26 @@ Fehler ≤ 4n²·u. Damit:
 | 18 | 4.7e-8 |
 | 24 | 1.5e-7 |
 
-**Empirische Gegenprobe.**
-- Bei jedem Lauf werden alle exakt verifizierten Bäume verglichen: die Kandidaten und zusätzlich die 5 kleinsten
-  Nicht-Pfade pro n. Für jeden wird der Abstand |Float − Arb-Mittelpunkt| protokolliert (`max float err / ε` in
-  `results/radenkovic_gutman_complete.md`). Bisher liegt dieser Wert bei etwa 10⁻⁶·ε oder darunter.
-- Der Test `test_float_error_within_bound_without_safety_factor` prüft auf Zufallsbäumen mit n bis 45, dass der Fehler
-  schon **ohne** Sicherheitsfaktor unter B(n) liegt.
+**Empirical cross-check.**
+- In every run, all exactly verified trees are compared: the candidates plus the 5 smallest non-paths per n. For
+  each, the distance |float − Arb midpoint| is logged (`max float err / ε` in
+  `results/radenkovic_gutman_complete.md`). So far this value is about 10⁻⁶·ε or below.
+- The test `test_float_error_within_bound_without_safety_factor` checks on random trees with n up to 45 that the
+  error is below B(n) even **without** the safety factor.
 
-## Annahmen (ehrlich benannt)
+## Assumptions (stated honestly)
 
-- **LAPACK-Fehlermodell.** Die Rückwärtsstabilität von `eigvalsh` (OpenBLAS/LAPACK aus dem numpy-Wheel) ist ein
-  Standardresultat der numerischen linearen Algebra, die konkrete Implementierung ist aber nicht formal verifiziert.
-  Dagegen sichern ab: das pessimistische p(n) = n², der Faktor S = 1000 und die empirische Gegenprobe. Wer gar
-  keiner Gleitkomma-Annahme trauen will, müsste alle Bäume exakt prüfen. Das kostet etwa 10 ms pro Baum gegenüber
-  etwa 20 µs, ist also rund 500-mal teurer.
-- **Korrektheit von gentreeg.** Abgesichert über den Abgleich mit A000055. Eine Zählung, die stimmt, schließt
-  Duplikate bei gleichzeitig fehlenden Bäumen nicht aus. In den Tests prüfen wir für n ≤ 13 zusätzlich, dass die
-  erzeugten Bäume paarweise nicht isomorph sind.
-- **Exakter Verifier.** FLINT/Arb (python-flint 0.9.0, FLINT 3.6.0) wird als korrekt vorausgesetzt.
+- **LAPACK error model.** The backward stability of `eigvalsh` (OpenBLAS/LAPACK from the numpy wheel) is a standard
+  result of numerical linear algebra, but the concrete implementation is not formally verified. Safeguards: the
+  pessimistic p(n) = n², the factor S = 1000 and the empirical cross-check. Anyone who trusts no floating-point
+  assumption at all would have to check all trees exactly. That costs about 10 ms per tree versus about 20 µs, i.e.
+  roughly 500 times more.
+- **Correctness of gentreeg.** Safeguarded by the comparison with A000055. A matching count does not rule out
+  duplicates combined with missing trees. In the tests we additionally check for n ≤ 13 that the generated trees are
+  pairwise non-isomorphic.
+- **Exact verifier.** FLINT/Arb (python-flint 0.9.0, FLINT 3.6.0) is assumed to be correct.
 
-## Abstand zur Schranke (zur Einordnung, kein Teil des Arguments)
+## Distance to the bound (for context, not part of the argument)
 
-Die kleinste Marge eines Nicht-Pfads liegt für n ≤ 12 zwischen etwa 0.17 und 0.33, ist also um viele
-Größenordnungen größer als ε(n). Praktisch fällt deshalb pro n nur P_n selbst unter ε, mit exakt Marge 0.
+The smallest margin of a non-path lies between about 0.17 and 0.33 for n ≤ 12, i.e. many orders of magnitude larger
+than ε(n). In practice, therefore, only P_n itself falls below ε for each n, with margin exactly 0.

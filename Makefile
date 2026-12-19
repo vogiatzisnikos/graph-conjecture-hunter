@@ -34,10 +34,10 @@ search-trees: setup
 	$(PY) -m pipeline.complete_trees --n-min $(N_MIN) --n-max $(N_MAX)
 
 demo:
-	@echo "Phase 3 (Live-Visualisierung) ist noch nicht implementiert." && exit 1
+	@echo "Phase 3 (live visualisation) is not implemented yet." && exit 1
 
 bench:
-	@echo "Phase 4 (Benchmarks) ist noch nicht implementiert." && exit 1
+	@echo "Phase 4 (benchmarks) is not implemented yet." && exit 1
 
 clean:
 	rm -rf .pytest_cache

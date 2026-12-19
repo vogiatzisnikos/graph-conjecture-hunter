@@ -3,3 +3,5 @@ papers/
 __pycache__/
 .pytest_cache/
 LINKEDIN_DRAFT_NOTES.md
+CLAUDE.md
+CANDIDATES.md
