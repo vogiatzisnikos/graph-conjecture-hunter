@@ -1,0 +1,931 @@
+{
+  "conjecture": {
+    "id": "graffiti_197",
+    "title": "Graffiti 197: -(2nd smallest adjacency eigenvalue) <= range of the gravity-matrix eigenvalues",
+    "status": "benchmark-refuted",
+    "sources": [
+      {
+        "citation": "S. Fajtlowicz, Written on the Wall (Graffiti conjectures), version July 2004",
+        "url": "https://github.com/RoucairolMilo/refutation-COCOON2022/blob/main/wow-july2004.pdf",
+        "location": "p. 71 (no. 197); p. 69 section header 181:204; p. 44 (no. 96, vectors E and D); p. 52 (gravity matrix)"
+      },
+      {
+        "citation": "M. Roucairol, T. Cazenave, Refutation of Spectral Graph Theory Conjectures with Search Algorithms, arXiv:2409.18626v1 (2024); ECAI 2025 version",
+        "url": "https://arxiv.org/abs/2409.18626",
+        "location": "Section 5.1, Figure 7; Section 5.2 (erratum on 'range' and 'gravity')"
+      },
+      {
+        "citation": "M. Aouchiche, P. Hansen, A survey of automated conjectures in spectral graph theory, Linear Algebra Appl. 432 (2010) 2293-2322",
+        "url": "https://doi.org/10.1016/j.laa.2009.06.015",
+        "location": "Table 6, p. 2318 (section 'If sum Od(v) <= sum Ev(v)'); notation p. 2312; gravity p. 2319"
+      }
+    ],
+    "interpretation_notes": [
+      "'eigenvalue' without qualifier = adjacency matrix (WoW convention, cf. p. 52).",
+      "The leading '-' is a minus sign (same pattern as WoW 199, 207); without it C17 does not violate the inequality with the paper's own numbers.",
+      "The Aouchiche-Hansen survey (Table 6) confirms the minus sign and the section hypothesis sum Od <= sum Ev.",
+      "range = max - min ('usual' range, as in Roucairol & Cazenave; 'scope' Sp in the survey's notation). The survey formalises 197 with Rg = number of distinct values; that reading is NOT used here and C17/C21 are not counterexamples under it.",
+      "The survey's gravity matrix (d(u) d(v) d(u,v), no 1/(n-1)) differs from WoW p. 52; WoW is followed.",
+      "E(v) / D(v) = number of vertices at even / odd distance from v (WoW no. 96). Whether v itself (distance 0) is in E(v) is not specified; both conventions are separate readings. Roucairol & Cazenave's code (refutationGBR, invariants.rs, even_vec) excludes v. Inclusion is supported by WoW 322 (Inverse Even = sum 1/Ev(v)), which would divide by zero for K2 otherwise.",
+      "With E(v) including v, every even cycle has sum D = sum E, and C16 (n = 16) violates both eigenvalue readings; under the exclusive convention C16 fails the hypothesis and C17 is the smallest cycle counterexample, as published.",
+      "Gravity matrix (WoW p. 52): entry 0 if u = v or no u-v path, else (1/(n-1)) deg(u) deg(v) / d(u,v)."
+    ]
+  },
+  "graph": {
+    "graph6": "PhCGGC@?G?_@?@??_?G?@_?C",
+    "digest_sha256_16": "3f529af353f731aa",
+    "n": 17,
+    "m": 17,
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        16
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        12,
+        13
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        14,
+        15
+      ],
+      [
+        15,
+        16
+      ]
+    ]
+  },
+  "preconditions": [
+    {
+      "name": "connected",
+      "arg": null,
+      "ok": true,
+      "details": {
+        "n": 17
+      }
+    },
+    {
+      "name": "n_min",
+      "arg": 2,
+      "ok": true,
+      "details": {
+        "n": 17,
+        "n_min": 2
+      }
+    }
+  ],
+  "readings": [
+    {
+      "reading": "mult_excl",
+      "inequality": "-(adjacency_second_smallest_mult) <= gravity_eigen_range",
+      "margin_definition": "RHS - LHS (normalised: margin < 0 <=> violation)",
+      "status": "COUNTEREXAMPLE",
+      "reading_preconditions": [
+        {
+          "name": "odd_le_even_distance_sum",
+          "arg": 0,
+          "ok": true,
+          "details": {
+            "sum_odd_D": 136,
+            "sum_even_E": 136,
+            "convention": "E(v) excludes v itself; only reachable pairs counted"
+          }
+        }
+      ],
+      "precision_bits": 64,
+      "margin": {
+        "ball": "[-0.262423209522205608 +/- 6.56e-19]",
+        "lower_bound": "-0.262423209522205608042519497886",
+        "upper_bound": "-0.262423209522205607344499811489",
+        "exact_mid": {
+          "mantissa": "-1210213446264396567",
+          "exponent": "-62"
+        },
+        "exact_rad": {
+          "mantissa": "432053259",
+          "exponent": "-90"
+        }
+      },
+      "margin_exactly_zero": false,
+      "invariants": {
+        "adjacency_second_smallest_mult": {
+          "value": {
+            "ball": "[-1.96594619936780355656389768971 +/- 3.98e-31]",
+            "lower_bound": "-1.96594619936780355656389768972",
+            "upper_bound": "-1.96594619936780355656389768971",
+            "exact_mid": {
+              "mantissa": "-167244206490024842637056015867127522119",
+              "exponent": "-126"
+            },
+            "exact_rad": {
+              "mantissa": "864062689",
+              "exponent": "-148"
+            }
+          },
+          "detail": {
+            "adjacency": {
+              "charpoly_coeffs_low_to_high": [
+                "-2",
+                "17",
+                "0",
+                "-204",
+                "0",
+                "714",
+                "0",
+                "-1122",
+                "0",
+                "935",
+                "0",
+                "-442",
+                "0",
+                "119",
+                "0",
+                "-17",
+                "0",
+                "1"
+              ],
+              "distinct_roots": [
+                {
+                  "ball": "[-1.965946199367803556563898 +/- 3.11e-25]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[-1.700434271459228304268288 +/- 1.55e-25]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[-1.205269272758512778357176 +/- 3.10e-25]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[-0.5473259801441657270781559 +/- 2.92e-26]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[0.1845367189266039904793022 +/- 1.44e-26]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[0.8914767115530765347929151 +/- 1.25e-27]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[1.478017834441318231849069 +/- 3.81e-25]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[1.864944458808711609146232 +/- 2.17e-25]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "2.000000000000000000000000",
+                  "multiplicity": 1
+                }
+              ]
+            }
+          }
+        },
+        "gravity_eigen_range": {
+          "value": {
+            "ball": "[1.703522989845597949 +/- 4.14e-19]",
+            "lower_bound": "1.70352298984559794858621981684",
+            "upper_bound": "1.70352298984559794906739906794",
+            "exact_mid": {
+              "mantissa": "15712226308681130319",
+              "exponent": "-63"
+            },
+            "exact_rad": {
+              "mantissa": "595671061",
+              "exponent": "-91"
+            }
+          },
+          "detail": {
+            "gravity_scale_K": 13440,
+            "note": "eigenvalues of Gr = eigenvalues of integer matrix M divided by K",
+            "scaled_gravity": {
+              "charpoly_coeffs_low_to_high": [
+                "-79413452643231040400264049067507539009977012968289294352384",
+                "-704394125581550576851853584749056315475845249342571020288",
+                "-2043596325503116334639074718464564756607648924486860800",
+                "-2092023977396641528136802247368922734176923723759616",
+                "-411568673812653563359524920862252287974451445760",
+                "716088198706248312870486098177075400276967424",
+                "518507110445694812688945863135744617349120",
+                "68946015558409142704054645312163151872",
+                "-59221328308690101560291021842022400",
+                "-28788890240716934260824996904960",
+                "-3929070146046885940880998400",
+                "490344530162975092580352",
+                "202801713968659169280",
+                "13193508015989504",
+                "-2098243642880",
+                "-293147728",
+                "0",
+                "1"
+              ],
+              "distinct_roots": [
+                {
+                  "ball": "[-4631.348983524836433284490 +/- 5.00e-22]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[-4389.638887068425432787347 +/- 1.08e-22]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[-3926.374691709233601213073 +/- 4.92e-22]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[-3120.339494763699235118675 +/- 4.29e-22]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[-2040.130594018901324905831 +/- 3.89e-22]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[-279.1120812796651242712297 +/- 3.41e-23]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[2036.856333504836048654347 +/- 3.68e-22]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[7218.088398859925102926298 +/- 1.71e-22]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "18264.00000000000000000000",
+                  "multiplicity": 1
+                }
+              ]
+            }
+          }
+        }
+      },
+      "attempts": [
+        {
+          "precision": 64,
+          "margin": "[-0.262423209522205608 +/- 6.56e-19]"
+        }
+      ]
+    },
+    {
+      "reading": "distinct_excl",
+      "inequality": "-(adjacency_second_smallest_distinct) <= gravity_eigen_range",
+      "margin_definition": "RHS - LHS (normalised: margin < 0 <=> violation)",
+      "status": "HOLDS",
+      "reading_preconditions": [
+        {
+          "name": "odd_le_even_distance_sum",
+          "arg": 0,
+          "ok": true,
+          "details": {
+            "sum_odd_D": 136,
+            "sum_even_E": 136,
+            "convention": "E(v) excludes v itself; only reachable pairs counted"
+          }
+        }
+      ],
+      "precision_bits": 64,
+      "margin": {
+        "ball": "[0.003088718386369645 +/- 7.84e-19]",
+        "lower_bound": "0.00308871838636964421658929196803",
+        "upper_bound": "0.00308871838636964491460897836482",
+        "exact_mid": {
+          "mantissa": "28488398794560985",
+          "exponent": "-63"
+        },
+        "exact_rad": {
+          "mantissa": "432053259",
+          "exponent": "-90"
+        }
+      },
+      "margin_exactly_zero": false,
+      "invariants": {
+        "adjacency_second_smallest_distinct": {
+          "value": {
+            "ball": "[-1.70043427145922830426828784590 +/- 1.30e-30]",
+            "lower_bound": "-1.70043427145922830426828784590",
+            "upper_bound": "-1.70043427145922830426828784589",
+            "exact_mid": {
+              "mantissa": "-144656949671406951272176357917833119443",
+              "exponent": "-126"
+            },
+            "exact_rad": {
+              "mantissa": "666447431",
+              "exponent": "-147"
+            }
+          },
+          "detail": {
+            "adjacency": {
+              "charpoly_coeffs_low_to_high": [
+                "-2",
+                "17",
+                "0",
+                "-204",
+                "0",
+                "714",
+                "0",
+                "-1122",
+                "0",
+                "935",
+                "0",
+                "-442",
+                "0",
+                "119",
+                "0",
+                "-17",
+                "0",
+                "1"
+              ],
+              "distinct_roots": [
+                {
+                  "ball": "[-1.965946199367803556563898 +/- 3.11e-25]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[-1.700434271459228304268288 +/- 1.55e-25]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[-1.205269272758512778357176 +/- 3.10e-25]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[-0.5473259801441657270781559 +/- 2.92e-26]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[0.1845367189266039904793022 +/- 1.44e-26]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[0.8914767115530765347929151 +/- 1.25e-27]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[1.478017834441318231849069 +/- 3.81e-25]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[1.864944458808711609146232 +/- 2.17e-25]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "2.000000000000000000000000",
+                  "multiplicity": 1
+                }
+              ]
+            }
+          }
+        },
+        "gravity_eigen_range": {
+          "value": {
+            "ball": "[1.703522989845597949 +/- 4.14e-19]",
+            "lower_bound": "1.70352298984559794858621981684",
+            "upper_bound": "1.70352298984559794906739906794",
+            "exact_mid": {
+              "mantissa": "15712226308681130319",
+              "exponent": "-63"
+            },
+            "exact_rad": {
+              "mantissa": "595671061",
+              "exponent": "-91"
+            }
+          },
+          "detail": {
+            "gravity_scale_K": 13440,
+            "note": "eigenvalues of Gr = eigenvalues of integer matrix M divided by K",
+            "scaled_gravity": {
+              "charpoly_coeffs_low_to_high": [
+                "-79413452643231040400264049067507539009977012968289294352384",
+                "-704394125581550576851853584749056315475845249342571020288",
+                "-2043596325503116334639074718464564756607648924486860800",
+                "-2092023977396641528136802247368922734176923723759616",
+                "-411568673812653563359524920862252287974451445760",
+                "716088198706248312870486098177075400276967424",
+                "518507110445694812688945863135744617349120",
+                "68946015558409142704054645312163151872",
+                "-59221328308690101560291021842022400",
+                "-28788890240716934260824996904960",
+                "-3929070146046885940880998400",
+                "490344530162975092580352",
+                "202801713968659169280",
+                "13193508015989504",
+                "-2098243642880",
+                "-293147728",
+                "0",
+                "1"
+              ],
+              "distinct_roots": [
+                {
+                  "ball": "[-4631.348983524836433284490 +/- 5.00e-22]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[-4389.638887068425432787347 +/- 1.08e-22]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[-3926.374691709233601213073 +/- 4.92e-22]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[-3120.339494763699235118675 +/- 4.29e-22]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[-2040.130594018901324905831 +/- 3.89e-22]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[-279.1120812796651242712297 +/- 3.41e-23]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[2036.856333504836048654347 +/- 3.68e-22]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[7218.088398859925102926298 +/- 1.71e-22]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "18264.00000000000000000000",
+                  "multiplicity": 1
+                }
+              ]
+            }
+          }
+        }
+      },
+      "attempts": [
+        {
+          "precision": 64,
+          "margin": "[0.003088718386369645 +/- 7.84e-19]"
+        }
+      ]
+    },
+    {
+      "reading": "mult_incl",
+      "inequality": "-(adjacency_second_smallest_mult) <= gravity_eigen_range",
+      "margin_definition": "RHS - LHS (normalised: margin < 0 <=> violation)",
+      "status": "COUNTEREXAMPLE",
+      "reading_preconditions": [
+        {
+          "name": "odd_le_even_distance_sum",
+          "arg": 1,
+          "ok": true,
+          "details": {
+            "sum_odd_D": 136,
+            "sum_even_E": 153,
+            "convention": "E(v) includes v itself (distance 0 is even); only reachable pairs counted"
+          }
+        }
+      ],
+      "precision_bits": 64,
+      "margin": {
+        "ball": "[-0.262423209522205608 +/- 6.56e-19]",
+        "lower_bound": "-0.262423209522205608042519497886",
+        "upper_bound": "-0.262423209522205607344499811489",
+        "exact_mid": {
+          "mantissa": "-1210213446264396567",
+          "exponent": "-62"
+        },
+        "exact_rad": {
+          "mantissa": "432053259",
+          "exponent": "-90"
+        }
+      },
+      "margin_exactly_zero": false,
+      "invariants": {
+        "adjacency_second_smallest_mult": {
+          "value": {
+            "ball": "[-1.96594619936780355656389768971 +/- 3.98e-31]",
+            "lower_bound": "-1.96594619936780355656389768972",
+            "upper_bound": "-1.96594619936780355656389768971",
+            "exact_mid": {
+              "mantissa": "-167244206490024842637056015867127522119",
+              "exponent": "-126"
+            },
+            "exact_rad": {
+              "mantissa": "864062689",
+              "exponent": "-148"
+            }
+          },
+          "detail": {
+            "adjacency": {
+              "charpoly_coeffs_low_to_high": [
+                "-2",
+                "17",
+                "0",
+                "-204",
+                "0",
+                "714",
+                "0",
+                "-1122",
+                "0",
+                "935",
+                "0",
+                "-442",
+                "0",
+                "119",
+                "0",
+                "-17",
+                "0",
+                "1"
+              ],
+              "distinct_roots": [
+                {
+                  "ball": "[-1.965946199367803556563898 +/- 3.11e-25]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[-1.700434271459228304268288 +/- 1.55e-25]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[-1.205269272758512778357176 +/- 3.10e-25]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[-0.5473259801441657270781559 +/- 2.92e-26]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[0.1845367189266039904793022 +/- 1.44e-26]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[0.8914767115530765347929151 +/- 1.25e-27]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[1.478017834441318231849069 +/- 3.81e-25]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[1.864944458808711609146232 +/- 2.17e-25]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "2.000000000000000000000000",
+                  "multiplicity": 1
+                }
+              ]
+            }
+          }
+        },
+        "gravity_eigen_range": {
+          "value": {
+            "ball": "[1.703522989845597949 +/- 4.14e-19]",
+            "lower_bound": "1.70352298984559794858621981684",
+            "upper_bound": "1.70352298984559794906739906794",
+            "exact_mid": {
+              "mantissa": "15712226308681130319",
+              "exponent": "-63"
+            },
+            "exact_rad": {
+              "mantissa": "595671061",
+              "exponent": "-91"
+            }
+          },
+          "detail": {
+            "gravity_scale_K": 13440,
+            "note": "eigenvalues of Gr = eigenvalues of integer matrix M divided by K",
+            "scaled_gravity": {
+              "charpoly_coeffs_low_to_high": [
+                "-79413452643231040400264049067507539009977012968289294352384",
+                "-704394125581550576851853584749056315475845249342571020288",
+                "-2043596325503116334639074718464564756607648924486860800",
+                "-2092023977396641528136802247368922734176923723759616",
+                "-411568673812653563359524920862252287974451445760",
+                "716088198706248312870486098177075400276967424",
+                "518507110445694812688945863135744617349120",
+                "68946015558409142704054645312163151872",
+                "-59221328308690101560291021842022400",
+                "-28788890240716934260824996904960",
+                "-3929070146046885940880998400",
+                "490344530162975092580352",
+                "202801713968659169280",
+                "13193508015989504",
+                "-2098243642880",
+                "-293147728",
+                "0",
+                "1"
+              ],
+              "distinct_roots": [
+                {
+                  "ball": "[-4631.348983524836433284490 +/- 5.00e-22]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[-4389.638887068425432787347 +/- 1.08e-22]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[-3926.374691709233601213073 +/- 4.92e-22]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[-3120.339494763699235118675 +/- 4.29e-22]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[-2040.130594018901324905831 +/- 3.89e-22]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[-279.1120812796651242712297 +/- 3.41e-23]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[2036.856333504836048654347 +/- 3.68e-22]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[7218.088398859925102926298 +/- 1.71e-22]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "18264.00000000000000000000",
+                  "multiplicity": 1
+                }
+              ]
+            }
+          }
+        }
+      },
+      "attempts": [
+        {
+          "precision": 64,
+          "margin": "[-0.262423209522205608 +/- 6.56e-19]"
+        }
+      ]
+    },
+    {
+      "reading": "distinct_incl",
+      "inequality": "-(adjacency_second_smallest_distinct) <= gravity_eigen_range",
+      "margin_definition": "RHS - LHS (normalised: margin < 0 <=> violation)",
+      "status": "HOLDS",
+      "reading_preconditions": [
+        {
+          "name": "odd_le_even_distance_sum",
+          "arg": 1,
+          "ok": true,
+          "details": {
+            "sum_odd_D": 136,
+            "sum_even_E": 153,
+            "convention": "E(v) includes v itself (distance 0 is even); only reachable pairs counted"
+          }
+        }
+      ],
+      "precision_bits": 64,
+      "margin": {
+        "ball": "[0.003088718386369645 +/- 7.84e-19]",
+        "lower_bound": "0.00308871838636964421658929196803",
+        "upper_bound": "0.00308871838636964491460897836482",
+        "exact_mid": {
+          "mantissa": "28488398794560985",
+          "exponent": "-63"
+        },
+        "exact_rad": {
+          "mantissa": "432053259",
+          "exponent": "-90"
+        }
+      },
+      "margin_exactly_zero": false,
+      "invariants": {
+        "adjacency_second_smallest_distinct": {
+          "value": {
+            "ball": "[-1.70043427145922830426828784590 +/- 1.30e-30]",
+            "lower_bound": "-1.70043427145922830426828784590",
+            "upper_bound": "-1.70043427145922830426828784589",
+            "exact_mid": {
+              "mantissa": "-144656949671406951272176357917833119443",
+              "exponent": "-126"
+            },
+            "exact_rad": {
+              "mantissa": "666447431",
+              "exponent": "-147"
+            }
+          },
+          "detail": {
+            "adjacency": {
+              "charpoly_coeffs_low_to_high": [
+                "-2",
+                "17",
+                "0",
+                "-204",
+                "0",
+                "714",
+                "0",
+                "-1122",
+                "0",
+                "935",
+                "0",
+                "-442",
+                "0",
+                "119",
+                "0",
+                "-17",
+                "0",
+                "1"
+              ],
+              "distinct_roots": [
+                {
+                  "ball": "[-1.965946199367803556563898 +/- 3.11e-25]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[-1.700434271459228304268288 +/- 1.55e-25]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[-1.205269272758512778357176 +/- 3.10e-25]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[-0.5473259801441657270781559 +/- 2.92e-26]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[0.1845367189266039904793022 +/- 1.44e-26]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[0.8914767115530765347929151 +/- 1.25e-27]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[1.478017834441318231849069 +/- 3.81e-25]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[1.864944458808711609146232 +/- 2.17e-25]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "2.000000000000000000000000",
+                  "multiplicity": 1
+                }
+              ]
+            }
+          }
+        },
+        "gravity_eigen_range": {
+          "value": {
+            "ball": "[1.703522989845597949 +/- 4.14e-19]",
+            "lower_bound": "1.70352298984559794858621981684",
+            "upper_bound": "1.70352298984559794906739906794",
+            "exact_mid": {
+              "mantissa": "15712226308681130319",
+              "exponent": "-63"
+            },
+            "exact_rad": {
+              "mantissa": "595671061",
+              "exponent": "-91"
+            }
+          },
+          "detail": {
+            "gravity_scale_K": 13440,
+            "note": "eigenvalues of Gr = eigenvalues of integer matrix M divided by K",
+            "scaled_gravity": {
+              "charpoly_coeffs_low_to_high": [
+                "-79413452643231040400264049067507539009977012968289294352384",
+                "-704394125581550576851853584749056315475845249342571020288",
+                "-2043596325503116334639074718464564756607648924486860800",
+                "-2092023977396641528136802247368922734176923723759616",
+                "-411568673812653563359524920862252287974451445760",
+                "716088198706248312870486098177075400276967424",
+                "518507110445694812688945863135744617349120",
+                "68946015558409142704054645312163151872",
+                "-59221328308690101560291021842022400",
+                "-28788890240716934260824996904960",
+                "-3929070146046885940880998400",
+                "490344530162975092580352",
+                "202801713968659169280",
+                "13193508015989504",
+                "-2098243642880",
+                "-293147728",
+                "0",
+                "1"
+              ],
+              "distinct_roots": [
+                {
+                  "ball": "[-4631.348983524836433284490 +/- 5.00e-22]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[-4389.638887068425432787347 +/- 1.08e-22]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[-3926.374691709233601213073 +/- 4.92e-22]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[-3120.339494763699235118675 +/- 4.29e-22]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[-2040.130594018901324905831 +/- 3.89e-22]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[-279.1120812796651242712297 +/- 3.41e-23]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[2036.856333504836048654347 +/- 3.68e-22]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "[7218.088398859925102926298 +/- 1.71e-22]",
+                  "multiplicity": 2
+                },
+                {
+                  "ball": "18264.00000000000000000000",
+                  "multiplicity": 1
+                }
+              ]
+            }
+          }
+        }
+      },
+      "attempts": [
+        {
+          "precision": 64,
+          "margin": "[0.003088718386369645 +/- 7.84e-19]"
+        }
+      ]
+    }
+  ],
+  "counterexample_readings": [
+    "mult_excl",
+    "mult_incl"
+  ],
+  "software": {
+    "verify": "0.1.0",
+    "python": "3.14.10",
+    "python_flint": "0.9.0",
+    "flint": "3.6.0",
+    "platform": "Linux-6.18.67-1-lts-x86_64-with-glibc2.44"
+  },
+  "timestamp_utc": "2026-12-19T21:59:42+00:00"
+}
