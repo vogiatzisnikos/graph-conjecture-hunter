@@ -109,6 +109,22 @@ J. Serb. Chem. Soc. **72** (12) (2007) 1343–1350, DOI [10.2298/JSC0712343R](ht
 - **Numerik:** Für großes n liegen LE(T) und LE(P_n) für die „Beinahe-Pfade“ dicht beieinander. Kandidaten mit
   |margin| < ε gehen an den Arb-Verifier mit steigender Präzision.
 
+### Ergebnis der vollständigen Suche (Phase 2, 2026-12-19)
+
+**Kein Gegenbeispiel unter allen Bäumen mit n ≤ 25 Knoten**, für n ≥ 4. Das sind insgesamt 167 674 142 Bäume der
+Größen 19…25, dazu alle kleineren. Rohdaten: `results/radenkovic_gutman_complete.jsonl`, Tabelle:
+`results/radenkovic_gutman_complete.md`, Begründung der Rigorosität: `RIGOR.md`.
+
+- **Vollständigkeit:** `gentreeg` (nauty), die Zahl der Bäume stimmt für jedes n mit OEIS A000055 überein.
+- **Filter:** float64 mit der rigorosen Schranke ε(n) (1.3·10⁻¹⁰ bei n = 4 bis 1.7·10⁻⁷ bei n = 25). Alle Bäume mit
+  Marge < ε(n) wurden exakt mit `verify/` geprüft. Das war pro n genau ein Baum, nämlich P_n selbst, mit exakt Marge 0.
+- **n ≤ 18:** reproduziert den Befund von Trevisan et al. 2011, bei uns zusätzlich exakt abgesichert. **Neu ist
+  n = 19…25.**
+- **Kleinste Marge eines Nicht-Pfads (exakt):** steigt von 0.1716 (n = 4) und liegt ab n ≈ 13 stabil bei etwa 0.3275
+  ([0.327537051586406 ± 5.1·10⁻¹⁶] bei n = 25). Für das Hauptziel gibt es also keinen Hinweis auf eine Annäherung an 0.
+- **Laufzeit:** 12 Prozesse, n = 24 dauerte 241 s, n = 25 dauerte 692 s, also etwa 150 000 Bäume/s. Hochrechnung:
+  n = 26 ca. 35 min, n = 27 ca. 1,7 h, n = 28 ca. 5 h.
+
 ### Suchprotokoll (2026-12-19)
 - Volltext gelesen: Originalquelle (JSCS 2007, PDF lokal per `pdftotext`), arXiv 2107.09162 (Intro, Thm. 4.1/4.2,
   Kor. 3.5), arXiv 1205.6487 (Intro), arXiv 2606.30996 (Abschn. 1–3.2, Rest via Zusammenfassung).

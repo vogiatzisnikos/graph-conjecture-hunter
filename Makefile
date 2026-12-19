@@ -2,7 +2,7 @@ PYTHON  ?= python3.14
 VENV    := .venv
 PY      := $(VENV)/bin/python
 
-.PHONY: setup test verify benchmark-cx demo bench clean
+.PHONY: setup test verify benchmark-cx search-trees demo bench clean
 
 ## Create the venv and install the pinned dependencies.
 setup: $(VENV)/.installed
@@ -25,6 +25,13 @@ benchmark-cx: setup
 	printf '%s\n' 'OhCGGC@?G?_@?@??_?K?@' 'PhCGGC@?G?_@?@??_?G?@_?C' 'ThCGGC@?G?_@?@??_?G?@??C??G??G??E??@' \
 	  > $(VENV)/benchmark_197.g6
 	$(PY) -m verify $(VENV)/benchmark_197.g6 --conjecture graffiti_197 --write
+
+## Complete search for the main target over all trees (rigorous float filter + exact verification).
+## Usage: make search-trees N_MIN=4 N_MAX=24   (results in results/radenkovic_gutman_complete.{jsonl,md})
+N_MIN ?= 4
+N_MAX ?= 18
+search-trees: setup
+	$(PY) -m pipeline.complete_trees --n-min $(N_MIN) --n-max $(N_MAX)
 
 demo:
 	@echo "Phase 3 (Live-Visualisierung) ist noch nicht implementiert." && exit 1
