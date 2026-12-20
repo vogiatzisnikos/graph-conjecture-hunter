@@ -24,3 +24,5 @@ verified exactly (RIGOR.md, section 2). Alternative readings never yield a claim
 | 9 | all graphs | 274,668 | yes | distinct | none (no bound) | 21 | 5 | 0 | 0 | `[0.06846725931322721 +/- 6.60e-18]` | `H?~vfbw` | 3.6 | n/a (alternative) |
 | 10 | all graphs | 12,005,168 | yes | mult (primary) | 1.9e-08 | 26 | 8 | 0 | 26 | `[0.06459512930080153 +/- 5.10e-18]` | `I?B~vrw~?` | 138.0 | **yes** |
 | 10 | all graphs | 12,005,168 | yes | distinct | none (no bound) | 25 | 8 | 0 | 0 | `[0.06459512930080153 +/- 5.10e-18]` | `I?B~vrw~?` | 138.0 | n/a (alternative) |
+| 11 | all graphs | 1,018,997,864 | yes | mult (primary) | 3.0e-08 | 31 | 9 | 0 | 31 | `[0.06075100173564467 +/- 5.01e-18]` | `J?B~vrw}Fw?` | 6020.4 | **yes** |
+| 11 | all graphs | 1,018,997,864 | yes | distinct | none (no bound) | 25 | 9 | 0 | 0 | `[0.06075100173564467 +/- 5.01e-18]` | `J?B~vrw}Fw?` | 6020.4 | n/a (alternative) |

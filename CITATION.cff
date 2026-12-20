@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this software or its results, please cite it as below."
+type: software
+title: "graph-conjecture-hunter: counterexample search for published graph-invariant conjectures"
+license: MIT
+authors:
+  - family-names: "Vogiatzis-Vafidis"
+    given-names: "Nikos"
+preferred-citation:
+  type: software
+  title: "graph-conjecture-hunter: counterexample search for published graph-invariant conjectures"
+  authors:
+    - family-names: "Vogiatzis-Vafidis"
+      given-names: "Nikos"
+  year: 2026
+  license: MIT
+keywords:
+  - graph theory
+  - spectral graph theory
+  - conjectures
+  - counterexamples
+  - exact verification
+references:
+  - type: data
+    title: "graph-conjecture-hunter: search results and documentation (results/, RIGOR.md, TARGETS.md, SWEEP.md)"
+    authors:
+      - family-names: "Vogiatzis-Vafidis"
+        given-names: "Nikos"
+    year: 2026
+    license: CC-BY-4.0
+    notes: "The code is MIT-licensed (LICENSE); the results and documentation are CC BY 4.0 (LICENSE-DATA)."

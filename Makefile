@@ -2,7 +2,7 @@ PYTHON  ?= python3.14
 VENV    := .venv
 PY      := $(VENV)/bin/python
 
-.PHONY: setup test verify benchmark-cx search-trees demo bench clean
+.PHONY: setup test verify benchmark-cx search-trees search-graphs demo bench clean
 
 ## Create the venv and install the pinned dependencies.
 setup: $(VENV)/.installed
@@ -32,6 +32,12 @@ N_MIN ?= 4
 N_MAX ?= 18
 search-trees: setup
 	$(PY) -m pipeline.complete_trees --n-min $(N_MIN) --n-max $(N_MAX)
+
+## Complete search for the Graffiti sweep candidates over all graphs; geng runs once and every graph is
+## checked against all three conjectures. Usage: make search-graphs N_MIN=2 N_MAX=10
+## (results in results/graffiti_<id>_complete.{jsonl,md})
+search-graphs: setup
+	$(PY) -m pipeline.complete_graphs graffiti_129 graffiti_698 graffiti_143 --n-min $(N_MIN) --n-max $(N_MAX)
 
 demo:
 	@echo "Phase 3 (live visualisation) is not implemented yet." && exit 1

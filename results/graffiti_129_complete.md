@@ -33,3 +33,6 @@ verified exactly (RIGOR.md, section 2). Alternative readings never yield a claim
 | 10 | all graphs | 12,005,168 | yes | mult_pop (primary) | 1.4e-10 | 2 | 0 | 0 | 2 | `[0.050510257216821902 +/- 3.93e-19]` | `I??CCEB_w` | 138.4 | **yes** |
 | 10 | all graphs | 12,005,168 | yes | mult_sample | 1.4e-10 | 6 | 5 | 5 | 1 | `[0.067816433841408190 +/- 7.96e-19]` | `I???CA@_W` | 138.4 | n/a (alternative) |
 | 10 | all graphs | 12,005,168 | yes | distinct_pop | none (no bound) | 25 | 27 | 25 | 0 | `[0.00081099212414830 +/- 5.45e-18]` | `I????Bw~g` | 138.4 | n/a (alternative) |
+| 11 | all graphs | 1,018,997,864 | yes | mult_pop (primary) | 1.8e-10 | 1 | 0 | 0 | 1 | `[0.012422413608184836 +/- 7.82e-19]` | `J??CCEB_{F_` | 6020.4 | **yes** |
+| 11 | all graphs | 1,018,997,864 | yes | mult_sample | 1.8e-10 | 6 | 5 | 5 | 1 | `[0.01014203054202899 +/- 3.80e-18]` | `J???EB@o]B_` | 6020.4 | n/a (alternative) |
+| 11 | all graphs | 1,018,997,864 | yes | distinct_pop | none (no bound) | 25 | 48 | 25 | 0 | `[0.00081099212414830 +/- 5.45e-18]` | `J??????}F{_` | 6020.4 | n/a (alternative) |

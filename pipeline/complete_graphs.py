@@ -1,6 +1,12 @@
 """Complete search over all (connected) graphs for a sweep candidate: float filter + exact verification.
 
     python -m pipeline.complete_graphs graffiti_129 --n-min 2 --n-max 10 [--workers 10]
+    python -m pipeline.complete_graphs graffiti_129 graffiti_698 graffiti_143 --n-min 11 --n-max 11
+
+With several conjectures, geng runs once per shard and every generated graph is parsed once and
+checked against all of them (search.complete_graphs.run_shard_multi). If one of them is restricted
+to connected graphs and another is not, all graphs are generated and the connected ones are selected
+by an exact BFS; the claim for the connected class then also requires the total to match A000088.
 
 For the PRIMARY reading (the first in the conjecture file) a claim "no counterexample among all
 graphs of the class with n vertices" is written only if
@@ -41,36 +47,45 @@ MAX_EXACT_ALTERNATIVE = 25  # exact checks per n for an alternative reading (sma
 
 
 def _shard(args):
-    cid, n, connected, res, mod = args
-    return cg.run_shard(conjectures.get(cid), n, connected, res, mod)
-
-
-def _class_connected(conj) -> bool:
-    return any(p.name == "connected" for p in conj.preconditions)
+    cids, n, res, mod = args
+    return cg.run_shard_multi([conjectures.get(c) for c in cids], n, res, mod)
 
 
 def run_n(cid: str, n: int, workers: int, shards_per_worker: int, cx_dir: Path) -> dict:
-    conj = conjectures.get(cid)
-    connected = _class_connected(conj)
+    """Single conjecture (kept for the per-conjecture CLI and tests)."""
+    return run_n_multi([cid], n, workers, shards_per_worker, cx_dir)[cid]
+
+
+def run_n_multi(cids: list[str], n: int, workers: int, shards_per_worker: int, cx_dir: Path) -> dict[str, dict]:
+    conjs = [conjectures.get(c) for c in cids]
     mod = max(1, workers * shards_per_worker) if n >= 9 else 1
     t0 = time.perf_counter()
     if mod == 1:
-        shards = [cg.run_shard(conj, n, connected, 0, 1)]
+        shards = [cg.run_shard_multi(conjs, n, 0, 1)]
     else:
         with ProcessPoolExecutor(max_workers=workers) as ex:
-            shards = list(ex.map(_shard, [(cid, n, connected, r, mod) for r in range(mod)]))
+            shards = list(ex.map(_shard, [(cids, n, r, mod) for r in range(mod)]))
     t_float = time.perf_counter() - t0
+    return {c.id: _record(c, n, shards, t_float, workers if mod > 1 else 1, mod, cx_dir, cids) for c in conjs}
 
-    count = sum(s.count for s in shards)
+
+def _record(conj, n: int, shards, t_float: float, workers: int, mod: int, cx_dir: Path, cids: list[str]) -> dict:
+    connected = cg.requires_connected(conj)
+    geng_connected = shards[0].geng_connected
+    generated = sum(s.count for s in shards)
+    count = sum(s.class_count(conj) for s in shards)
     expected = (cg.A001349 if connected else cg.A000088).get(n)
+    # when the connected class was selected from all graphs, the total must be complete as well
+    total_ok = geng_connected or generated == cg.A000088.get(n)
+    counts_ok = count == expected and total_ok
     primary = conj.readings[0].name
     t1 = time.perf_counter()
     per_reading = {}
     for reading in conj.readings:
         name = reading.name
         eps = cg.epsilon(reading.inequality.margin(), n)
-        cands = sorted(c for s in shards for c in s.readings[name].candidates)
-        smallest = sorted(c for s in shards for c in s.readings[name].smallest)[:5]
+        cands = sorted(c for s in shards for c in s.conj[conj.id][name].candidates)
+        smallest = sorted(c for s in shards for c in s.conj[conj.id][name].smallest)[:5]
         is_primary = name == primary
         to_check = cands if is_primary else cands[:MAX_EXACT_ALTERNATIVE]
         statuses: dict[str, int] = {}
@@ -102,7 +117,7 @@ def run_n(cid: str, n: int, workers: int, shards_per_worker: int, cx_dir: Path) 
         claim = (
             is_primary
             and rigorous
-            and count == expected
+            and counts_ok
             and all(s == "HOLDS" for s in cand_statuses)
             and len(cand_statuses) == len(cands)
         )
@@ -126,27 +141,39 @@ def run_n(cid: str, n: int, workers: int, shards_per_worker: int, cx_dir: Path) 
             "exact_zero_candidates": sum(1 for v in verified if v["kind"] == "candidate" and v["exact_margin"] == "0 (exact)"),
             "verified": verified[:60],
             "claim_no_counterexample": claim,
-            "nan_margins": sum(s.readings[name].n_nan for s in shards),
+            "nan_margins": sum(s.conj[conj.id][name].n_nan for s in shards),
         }
     t_exact = time.perf_counter() - t1
-    return {
-        "conjecture": cid,
+    rec = {
+        "conjecture": conj.id,
         "n": n,
         "graph_class": "connected graphs" if connected else "all graphs",
         "graphs_generated": count,
         "oeis": "A001349" if connected else "A000088",
         "oeis_count": expected,
-        "count_matches_oeis": count == expected,
+        "count_matches_oeis": counts_ok,
         "readings": per_reading,
         "seconds_float": round(t_float, 3),
         "seconds_exact": round(t_exact, 3),
-        "workers": workers if mod > 1 else 1,
+        "workers": workers,
         "shards": mod,
         "geng": cg.geng(),
         "numpy": np.__version__,
         "python": platform.python_version(),
         "timestamp_utc": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
     }
+    if len(cids) > 1:
+        rec["combined_run"] = {
+            "conjectures": list(cids),
+            "geng": "geng -c (connected graphs)" if geng_connected else "geng (all graphs)",
+            "graphs_generated_total": generated,
+            "total_matches_A000088": None if geng_connected else generated == cg.A000088.get(n),
+            "class_selection": "geng -c"
+            if geng_connected
+            else ("exact BFS connectivity test" if connected else "all generated graphs"),
+            "note": "seconds_float is the wall time of the shared float pass over all conjectures",
+        }
+    return rec
 
 
 def paths(cid: str) -> tuple[Path, Path]:
@@ -193,34 +220,40 @@ def write_records(cid: str, records: dict[int, dict]) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m pipeline.complete_graphs")
-    ap.add_argument("conjecture")
+    ap.add_argument("conjectures", nargs="+", metavar="conjecture")
     ap.add_argument("--n-min", type=int, required=True)
     ap.add_argument("--n-max", type=int, required=True)
     ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 2))
     ap.add_argument("--shards-per-worker", type=int, default=4)
     ap.add_argument("--cx-dir", default="counterexamples")
     args = ap.parse_args(argv)
-    conj = conjectures.get(args.conjecture)
-    if conj.status != "sweep-candidate":
-        ap.error("pipeline.complete_graphs is for sweep candidates")
-    records = load_records(conj.id)
+    conjs = [conjectures.get(c) for c in args.conjectures]
+    for conj in conjs:
+        if conj.status != "sweep-candidate":
+            ap.error(f"{conj.id}: pipeline.complete_graphs is for sweep candidates")
+    cids = [c.id for c in conjs]
+    if len(set(cids)) != len(cids):
+        ap.error("duplicate conjecture")
+    records = {c.id: load_records(c.id) for c in conjs}
     ok = True
     for n in range(args.n_min, args.n_max + 1):
-        rec = run_n(conj.id, n, args.workers, args.shards_per_worker, Path(args.cx_dir))
-        records[n] = rec
-        write_records(conj.id, records)
-        prim = rec["readings"][conj.readings[0].name]
-        ok &= prim["claim_no_counterexample"]
-        alt = {k: (v["float_violations"], len(v["verified_violations"])) for k, v in rec["readings"].items() if not v["primary"]}
-        print(
-            f"{conj.id} n={n:2d} graphs={rec['graphs_generated']:>11,} OEIS={'ok' if rec['count_matches_oeis'] else 'MISMATCH'} "
-            f"primary: checked={prim['exactly_checked_candidates']} statuses={prim['candidate_statuses']} "
-            f"min={prim['smallest_exact_margin']} claim={'yes' if prim['claim_no_counterexample'] else 'NO'} "
-            f"| alt (float viol, verified viol)={alt} t={rec['seconds_float'] + rec['seconds_exact']:.1f}s",
-            flush=True,
-        )
-        if prim["verified_violations"]:
-            print(f"  !!! VERIFIED COUNTEREXAMPLE(S), primary reading: {prim['verified_violations']}", flush=True)
+        recs = run_n_multi(cids, n, args.workers, args.shards_per_worker, Path(args.cx_dir))
+        for conj in conjs:
+            rec = recs[conj.id]
+            records[conj.id][n] = rec
+            write_records(conj.id, records[conj.id])
+            prim = rec["readings"][conj.readings[0].name]
+            ok &= prim["claim_no_counterexample"]
+            alt = {k: (v["float_violations"], len(v["verified_violations"])) for k, v in rec["readings"].items() if not v["primary"]}
+            print(
+                f"{conj.id} n={n:2d} graphs={rec['graphs_generated']:>11,} OEIS={'ok' if rec['count_matches_oeis'] else 'MISMATCH'} "
+                f"primary: checked={prim['exactly_checked_candidates']} statuses={prim['candidate_statuses']} "
+                f"min={prim['smallest_exact_margin']} claim={'yes' if prim['claim_no_counterexample'] else 'NO'} "
+                f"| alt (float viol, verified viol)={alt} t={rec['seconds_float'] + rec['seconds_exact']:.1f}s",
+                flush=True,
+            )
+            if prim["verified_violations"]:
+                print(f"  !!! VERIFIED COUNTEREXAMPLE(S), primary reading: {prim['verified_violations']}", flush=True)
     return 0 if ok else 1
 
 

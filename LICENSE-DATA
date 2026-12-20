@@ -1,0 +1,25 @@
+Results and documentation license
+
+Copyright (c) 2026 Nikos Vogiatzis-Vafidis
+
+The following files are licensed under the Creative Commons Attribution 4.0
+International License (CC BY 4.0):
+
+  - results/ (all files)
+  - RIGOR.md
+  - TARGETS.md
+  - SWEEP.md
+
+You may share and adapt this material for any purpose, including commercially,
+provided you give appropriate credit, provide a link to the license, and
+indicate if changes were made.
+
+Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
+Summary:           https://creativecommons.org/licenses/by/4.0/
+
+All other files in this repository (the source code) are licensed under the
+MIT License; see LICENSE.
+
+Quoted material from third-party publications (for example verbatim conjecture
+statements in TARGETS.md and SWEEP.md) remains under its original copyright and
+is reproduced for citation purposes only.

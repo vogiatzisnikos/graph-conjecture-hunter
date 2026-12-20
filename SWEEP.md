@@ -69,20 +69,44 @@ so both are unlikely to be the intended reading. This supports the choice of the
 Every count matches OEIS (A000088 for all graphs, A001349 for connected graphs). Every graph with a float margin
 below ε(n) was verified exactly.
 
-| Conjecture | Class | Result | Graphs at the largest n | Smallest margin of a non-equality case at the largest n (exact ball) | Run time at the largest n |
+| Conjecture | Class | Result | Graphs at the largest n | Smallest margin of a non-equality case at the largest n (exact ball) | Graph |
 |---|---|---|---|---|---|
-| 129 | all graphs | **no counterexample up to n = 10** | 12,005,168 | 0.0505 | 138 s |
-| 698 | all graphs | **no counterexample up to n = 10** | 12,005,168 | 0.0646 | 138 s |
-| 143 | connected graphs | **no counterexample up to n = 10** | 11,716,571 | 2.107 | 231 s |
+| 129 | all graphs | **no counterexample up to n = 11** | 1,018,997,864 | [0.012422413608184836 ± 7.9·10⁻¹⁹] | `J??CCEB_{F_` (K₆ + 5K₁) |
+| 698 | all graphs | **no counterexample up to n = 11** | 1,018,997,864 | [0.06075100173564467 ± 5.1·10⁻¹⁸] | `J?B~vrw}Fw?` |
+| 143 | connected graphs | **no counterexample up to n = 11** | 1,006,700,565 | [2.22887795020396547 ± 3.6·10⁻¹⁸] | `J??CE@_K?w?` |
+
+Run for n = 11 (2026-12-20): one combined pass. geng generated all 1,018,997,864 graphs with 11 vertices once
+(count = A000088(11)); each graph was parsed once and checked against all three conjectures, sharing the
+eigenvalue computations. For 143 the connected graphs were selected by an exact BFS test, and their number
+equals A001349(11) = 1,006,700,565. The combined pass took 6020 s with 11 processes; the exact checks of all
+candidates took under one second in total. The combined search was tested to give exactly the same candidates and
+smallest margins as the separate runs for n ≤ 9. n ≤ 10 come from separate runs per conjecture (n = 10: 138 s for
+129 and 698, 231 s for 143).
+
+Candidates at n = 11 (float margin < ε, all verified exactly): 129: one, the edgeless graph 11K₁ (both sides 0).
+698: 31, all exact equality cases: the edgeless graph and every complete bipartite graph K_{a,b} plus
+11 − a − b isolated vertices; 9 of them had a float margin slightly below 0, which is why the exact check is
+needed. 143: none.
 
 Observations (exact, not claims about larger n):
-- 129: equality holds exactly for K_k plus k − 2 isolated vertices (checked exactly for k ≤ 11). The family
-  K_k minus a matching, plus isolated vertices, has a margin of about 1/k, which stays positive.
-- 698: equality holds exactly for complete bipartite graphs (Ra = √(ab) = √m).
-- 143: the margin stays above 1 for every n ≤ 10, far from a violation.
+- 129: equality holds exactly for K_k plus k − 2 isolated vertices (checked exactly for k ≤ 11). The closest
+  non-equality cases are nearby members of this family, e.g. K₆ + 5K₁ at n = 11 (one isolated vertex more than the
+  equality case K₆ + 4K₁). The smallest non-equality margin is not monotone in n (0.0635, 0.0155, 0.0505, 0.0124
+  for n = 8…11), because it depends on which members of the family fit into n vertices. The family K_k minus a
+  matching, plus isolated vertices, has a margin of about 1/k, which stays positive.
+- 698: equality holds exactly for complete bipartite graphs (Ra = √(ab) = √m). The smallest non-equality margin
+  decreases slowly (0.0737, 0.0685, 0.0646, 0.0608 for n = 8…11).
+- 143: the margin stays above 2 for n = 9…11, far from a violation.
 
 ## Reading findings (alternative readings only, NOT counterexamples)
 
-- 129, sample reading (1/(n−1)): violated already by K₂. Exactly verified violations: 5 at n = 10.
-- 129, distinct-eigenvalue reading: violated already by the star K₁,₄. 27 float violations at n = 10; the 25 with the smallest float margin were checked exactly and all 25 are violations (the pipeline checks at most 25 per n for an alternative reading).
-- 698 and 143, distinct readings: no exactly verified violation for n ≤ 10.
+- 129, sample reading (1/(n−1)): violated already by K₂. Exactly verified violations: 5 at n = 10, 5 at n = 11.
+- 129, distinct-eigenvalue reading: violated already by the star K₁,₄. Float violations: 27 at n = 10, 48 at
+  n = 11; at each n the 25 with the smallest float margin were checked exactly and all are violations (the
+  pipeline checks at most 25 per n for an alternative reading).
+- 698, distinct reading: no exactly verified violation for n ≤ 11. The exact checks returned UNDECIDED for 11, 15,
+  16 and 16 candidates at n = 8, 9, 10 and 11: their float margin is 0 up to rounding, and the margin ball at
+  4096 bits still contains 0. They are the same graphs as the equality cases of the primary reading (complete bipartite graphs plus isolated
+  vertices); the exact equality certificate (Ra = √m for bipartite graphs, in surd canonical form) is implemented
+  only for the primary reading. UNDECIDED is neither a violation nor a confirmation; this reading yields no claim either way.
+- 143, distinct reading: no float candidate for n ≤ 11.
