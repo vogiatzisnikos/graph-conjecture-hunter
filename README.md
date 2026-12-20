@@ -82,11 +82,6 @@ about 1.7 hours on 11 processes.
 - Only published conjectures are used, and their status is taken from full texts, not abstracts or snippets.
 - The project aims at refutation. It does not claim to prove any conjecture.
 
-## Acknowledgement
-
-Built with AI-assisted development (Claude Code); architecture, verification strategy and all claims were
-designed and checked by the author.
-
 ## License
 
 The code is licensed under the MIT License ([LICENSE](LICENSE)). The results and documentation (`results/`,
