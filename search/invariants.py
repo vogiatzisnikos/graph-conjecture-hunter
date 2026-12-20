@@ -86,10 +86,88 @@ def odd_even_distance_sums(a: np.ndarray, include_self: bool = True) -> tuple[in
     return odd, even
 
 
+# --- Graffiti 129 / 143 / 698 (vector statistics: population variance 1/k, Euclidean length) ---
+
+ZERO_TOL = 1e-9  # adjacency eigenvalues with |lambda| <= ZERO_TOL are treated as 0 (see RIGOR.md)
+
+
+def _distinct(values: np.ndarray) -> np.ndarray:
+    """Group a sorted array into distinct values (float tolerance; alternative readings only)."""
+    out = [values[0]]
+    for x in values[1:]:
+        if x - out[-1] > DISTINCT_TOL:
+            out.append(x)
+    return np.array(out)
+
+
+def randic(a: np.ndarray) -> float:
+    deg = a.sum(axis=1).astype(float)
+    iu = np.triu_indices(a.shape[0], 1)
+    mask = a[iu] != 0
+    return float((1.0 / np.sqrt(deg[iu[0][mask]] * deg[iu[1][mask]])).sum())
+
+
+def laplacian_deviation(a: np.ndarray) -> float:
+    return float(np.linalg.eigvalsh(laplacian(a).astype(float)).std())
+
+
+def laplacian_deviation_sample(a: np.ndarray) -> float:
+    return float(np.linalg.eigvalsh(laplacian(a).astype(float)).std(ddof=1))
+
+
+def laplacian_deviation_distinct(a: np.ndarray) -> float:
+    return float(_distinct(np.linalg.eigvalsh(laplacian(a).astype(float))).std())
+
+
+def _adjacency_eigs(a: np.ndarray) -> np.ndarray:
+    return np.linalg.eigvalsh(a.astype(float))
+
+
+def adjacency_negative_norm(a: np.ndarray) -> float:
+    lam = _adjacency_eigs(a)
+    neg = lam[lam < -ZERO_TOL]
+    return float(np.sqrt((neg**2).sum()))
+
+
+def adjacency_negative_norm_distinct(a: np.ndarray) -> float:
+    lam = _adjacency_eigs(a)
+    neg = lam[lam < -ZERO_TOL]
+    return float(np.sqrt((_distinct(neg) ** 2).sum())) if neg.size else 0.0
+
+
+def adjacency_positive_variance(a: np.ndarray) -> float:
+    lam = _adjacency_eigs(a)
+    return float(lam[lam > ZERO_TOL].var())
+
+
+def adjacency_positive_variance_distinct(a: np.ndarray) -> float:
+    lam = _adjacency_eigs(a)
+    return float(_distinct(lam[lam > ZERO_TOL]).var())
+
+
+def size_over_average_distance(a: np.ndarray) -> float:
+    n = a.shape[0]
+    d = distance_matrix(a)
+    if not np.isfinite(d).all():
+        raise ValueError("average distance needs a connected graph")
+    m = a.sum() / 2.0
+    avg = d.sum() / (n * (n - 1))
+    return float(m / avg)
+
+
 REGISTRY: dict[str, Callable[[np.ndarray], float]] = {
     "laplacian_energy": laplacian_energy,
     "laplacian_energy_path": laplacian_energy_path,
     "adjacency_second_smallest_mult": adjacency_second_smallest_mult,
     "adjacency_second_smallest_distinct": adjacency_second_smallest_distinct,
     "gravity_eigen_range": gravity_eigen_range,
+    "randic": randic,
+    "laplacian_deviation": laplacian_deviation,
+    "laplacian_deviation_sample": laplacian_deviation_sample,
+    "laplacian_deviation_distinct": laplacian_deviation_distinct,
+    "adjacency_negative_norm": adjacency_negative_norm,
+    "adjacency_negative_norm_distinct": adjacency_negative_norm_distinct,
+    "adjacency_positive_variance": adjacency_positive_variance,
+    "adjacency_positive_variance_distinct": adjacency_positive_variance_distinct,
+    "size_over_average_distance": size_over_average_distance,
 }

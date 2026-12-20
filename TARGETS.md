@@ -106,22 +106,24 @@ J. Serb. Chem. Soc. **72** (12) (2007) 1343–1350, DOI [10.2298/JSC0712343R](ht
 - **Numerics:** for large n, LE(T) and LE(P_n) are close for the "near-paths". Candidates with |margin| < ε go to
   the Arb verifier with increasing precision.
 
-### Result of the complete search (Phase 2, 2026-12-19)
+### Result of the complete search (Phase 2, 2026-12-19; n = 26 added 2026-12-20)
 
-**No counterexample among all trees with n ≤ 25 vertices**, for n ≥ 4. That is 167 674 142 trees of sizes 19…25 in
+**No counterexample among all trees with n ≤ 26 vertices**, for n ≥ 4. That is 447 467 592 trees of sizes 19…26 in
 total, plus all smaller ones. Raw data: `results/radenkovic_gutman_complete.jsonl`, table:
 `results/radenkovic_gutman_complete.md`, justification of rigour: `RIGOR.md`.
 
 - **Completeness:** `gentreeg` (nauty); the number of trees matches OEIS A000055 for every n.
-- **Filter:** float64 with the rigorous bound ε(n) (1.3·10⁻¹⁰ at n = 4 up to 1.7·10⁻⁷ at n = 25). All trees with
+- **Filter:** float64 with the rigorous bound ε(n) (1.3·10⁻¹⁰ at n = 4 up to 2.0·10⁻⁷ at n = 26). All trees with
   margin < ε(n) were checked exactly with `verify/`. That was exactly one tree per n, namely P_n itself, with margin
   exactly 0.
 - **n ≤ 18:** reproduces the finding of Trevisan et al. 2011, here additionally secured exactly. **New is
-  n = 19…25.**
+  n = 19…26.**
 - **Smallest margin of a non-path (exact):** rises from 0.1716 (n = 4) and stays stable at about 0.3275 from n ≈ 13
-  on ([0.327537051586406 ± 5.1·10⁻¹⁶] at n = 25). So for the main target there is no sign of an approach to 0.
-- **Runtime:** 12 processes; n = 24 took 241 s, n = 25 took 692 s, i.e. about 150 000 trees/s. Extrapolation:
-  n = 26 about 35 min, n = 27 about 1.7 h, n = 28 about 5 h.
+  on ([0.327537051586406 ± 5.1·10⁻¹⁶] at n = 25, [0.327593585108324 ± 1.3·10⁻¹⁶] at
+  n = 26). So for the main target there is no sign of an approach to 0.
+- **Runtime:** 12 processes; n = 24 took 241 s, n = 25 took 692 s, i.e. about 150 000 trees/s. n = 26
+  (279 793 450 trees) took 1972 s, partly sharing the CPU with the Graffiti sweep. n = 27 (about 7.5·10⁸ trees) is
+  running; its result will be added here.
 
 ### Search log (2026-12-19)
 - Full text read: original source (JSCS 2007, PDF locally via `pdftotext`), arXiv 2107.09162 (intro, Thm. 4.1/4.2,

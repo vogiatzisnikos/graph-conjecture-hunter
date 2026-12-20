@@ -15,9 +15,10 @@ def test_known_graph_status(conj, kg):
     assert {r.reading: r.status.value for r in result.readings} == kg.expected
 
 
-def test_exactly_two_conjectures_with_expected_roles():
-    statuses = sorted(c.status for c in conjectures.REGISTRY.values())
-    assert statuses == ["benchmark-refuted", "target"]
+def test_conjecture_roles():
+    statuses = [c.status for c in conjectures.REGISTRY.values()]
+    assert statuses.count("target") == 1 and statuses.count("benchmark-refuted") == 1
+    assert set(statuses) <= {"target", "benchmark-refuted", "sweep-candidate"}
 
 
 def test_benchmark_has_a_documented_counterexample():

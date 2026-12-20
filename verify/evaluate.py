@@ -35,14 +35,18 @@ def _eval(expr: Expr, values: dict[str, Value]) -> arb:
 
 def exactly_zero(expr: Expr, values: dict[str, Value]) -> bool:
     """Certify ``expr == 0`` exactly, for the one pattern we can prove: ``Var a - Var b``
-    where both invariants carry the same exact identity key (e.g. the same Laplacian
-    characteristic polynomial, hence the same spectrum, hence the same spectral invariant).
+    where both invariants carry the same exact key: either an exact value (e.g. a canonical
+    surd, see verify/surd.py) or the same exact data with the same function applied to it
+    (e.g. the same Laplacian characteristic polynomial, hence the same spectral invariant).
     """
     if isinstance(expr, Sub) and isinstance(expr.a, Var) and isinstance(expr.b, Var):
         if expr.a.name == expr.b.name:
             return True
         ka, kb = values[expr.a.name].key, values[expr.b.name].key
-        return ka is not None and ka == kb and _same_function(expr.a.name, expr.b.name)
+        if ka is None or ka != kb:
+            return False
+        # ("exact_value", ...) keys denote the number itself; other keys only the data it depends on.
+        return ka[0] == "exact_value" or _same_function(expr.a.name, expr.b.name)
     return False
 
 

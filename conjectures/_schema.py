@@ -189,12 +189,12 @@ class Conjecture:
     readings: tuple[Reading, ...]
     preconditions: tuple[Precondition, ...]
     sources: tuple[Source, ...]
-    status: str  # "target" | "benchmark-refuted"
+    status: str  # "target" | "benchmark-refuted" | "sweep-candidate"
     interpretation_notes: tuple[str, ...] = ()
     known_graphs: tuple[KnownGraph, ...] = field(default=())
 
     def __post_init__(self) -> None:
-        if self.status not in ("target", "benchmark-refuted"):
+        if self.status not in ("target", "benchmark-refuted", "sweep-candidate"):
             raise ValueError(f"unknown status {self.status!r}")
         if not self.readings:
             raise ValueError("a conjecture needs at least one reading")
