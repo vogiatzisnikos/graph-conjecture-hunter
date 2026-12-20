@@ -3,6 +3,7 @@ message: "If you use this software or its results, please cite it as below."
 type: software
 title: "graph-conjecture-hunter: counterexample search for published graph-invariant conjectures"
 license: MIT
+doi: 10.5281/zenodo.25453414
 authors:
   - family-names: "Vogiatzis-Vafidis"
     given-names: "Nikos"
@@ -14,6 +15,7 @@ preferred-citation:
       given-names: "Nikos"
   year: 2026
   license: MIT
+  doi: 10.5281/zenodo.25453414
 keywords:
   - graph theory
   - spectral graph theory

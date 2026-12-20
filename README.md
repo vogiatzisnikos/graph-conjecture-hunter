@@ -1,5 +1,7 @@
 # graph-conjecture-hunter
 
+[![DOI](https://zenodo.org/badge/github/1504232647.svg)](https://doi.org/10.5281/zenodo.25453414)
+
 A counterexample search for published conjectures about graph invariants. Every claim it makes is backed either
 by a complete enumeration or by an exact, independent verifier.
 
@@ -81,6 +83,13 @@ about 1.7 hours on 11 processes.
 - Only a complete enumeration yields statements of the form "no counterexample up to n = N".
 - Only published conjectures are used, and their status is taken from full texts, not abstracts or snippets.
 - The project aims at refutation. It does not claim to prove any conjecture.
+
+## How to cite
+
+Please cite the archived software via its Zenodo concept DOI
+[10.5281/zenodo.25453414](https://doi.org/10.5281/zenodo.25453414), which always resolves to the latest version.
+Citation metadata is in [CITATION.cff](CITATION.cff); on GitHub, "Cite this repository" in the sidebar exports
+it as BibTeX or APA.
 
 ## License
 
